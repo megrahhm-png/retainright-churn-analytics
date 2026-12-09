@@ -1,0 +1,28 @@
+stages:
+  ingest:
+    cmd: python -m src.data.ingest
+    deps: [src/data/ingest.py, data/raw]
+    outs: [data/interim/train.parquet]
+  clean:
+    cmd: python -m src.data.clean
+    deps: [src/data/clean.py, src/data/validate.py, data/interim/train.parquet]
+    outs: [data/processed/clean.parquet]
+  features:
+    cmd: python -m src.features.build_features
+    deps: [src/features/build_features.py, data/processed/clean.parquet]
+    params: [features]
+    outs: [data/processed/features.parquet]
+  train:
+    cmd: python -m src.models.train
+    deps: [src/models/train.py, data/processed/features.parquet]
+    params: [split, model]
+    outs: [models/model.joblib]
+  evaluate:
+    cmd: python -m src.models.evaluate
+    deps: [src/models/evaluate.py, models/model.joblib]
+    metrics: [reports/metrics.json]
+  fairness_audit:
+    cmd: python -m src.fairness.audit
+    deps: [src/fairness/audit.py, models/model.joblib]
+    params: [fairness]
+    metrics: [reports/fairness.json]

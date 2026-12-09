@@ -1,0 +1,30 @@
+project: RetainRight
+data:
+  train_file: data/raw/cell2celltrain.csv
+  holdout_file: data/raw/cell2cellholdout.csv   # churn label blank -> scoring only
+  target: Churn
+  id_column: CustomerID
+split:
+  test_size: 0.20          # labelled test split carved from the training file (RAID I-01)
+  validation_size: 0.20
+  random_state: 42
+  stratify: true
+features:
+  held_out_for_fairness: [AgeHH1, AgeHH2, IncomeGroup, CreditRating, PrizmCode]
+  excluded_from_model: [ServiceArea, ChildrenInHH, TruckOwner, RVOwner, Homeownership, BuysViaMailOrder, RespondsToMailOffers, NonUSTravel, OwnsComputer, HasCreditCard, OwnsMotorcycle, Occupation, MaritalStatus]
+  contact_constraint: [OptOutMailings]
+  leakage_check: [MadeCallToRetentionTeam, RetentionCalls, RetentionOffersAccepted]
+model:
+  baseline: logistic_regression
+  challenger: xgboost
+  calibration: isotonic
+  realistic_monthly_churn_rate: 0.02   # recalibration target (assumption A-02)
+targets:
+  min_roc_auc: 0.70
+  min_top_decile_lift: 2.0
+fairness:
+  min_selection_rate_ratio: 0.80
+  min_recall_ratio: 0.80
+prescriptive:
+  monthly_budget_usd: 50000
+  actions: [network_fix, handset_upgrade, plan_rightsizing, loyalty_credit, no_contact]

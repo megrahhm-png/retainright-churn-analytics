@@ -1,0 +1,19 @@
+# Data is tracked by DVC, never by Git (Module 1 Section 4; CPNI purpose limitation)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+*.csv
+*.parquet
+*.pkl
+*.joblib
+# Secrets
+.env
+kaggle.json
+# Python / tooling
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+mlruns/
