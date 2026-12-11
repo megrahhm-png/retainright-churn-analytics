@@ -2,7 +2,7 @@
 
 Suite: `src/fairness/representation.py` (Fairlearn 0.10 MetricFrame). Labelled rows audited: 51,041; holdout rows: 19,999.
 
-| Attribute | Group | Share of labelled rows | Train/holdout ratio | Min split ratio | Churn base rate |
+| Attribute | Group | Share of labelled rows | Train/holdout ratio | Split ratio | Churn base rate |
 |---|---|---|---|---|---|
 | hh_age_band | 18-34 | 20.1% | 1.00 | 0.99 | 30.4% |
 | hh_age_band | 35-49 | 27.7% | 1.00 | 0.98 | 27.7% |
@@ -32,7 +32,10 @@ Suite: `src/fairness/representation.py` (Fairlearn 0.10 MetricFrame). Labelled r
 * **CreditRating** (review): churn base-rate ratio 0.71 < 0.8
 * **area_type** (pass): no flags
 
-Interpretation: train, holdout and the 60/20/20 split represent every group within 0.84-1.03 of each other, so
-there is no sampling bias. The risks are (1) large Unknown shares for age and income, which must be audited as
-their own group, and (2) a credit-rating base-rate ratio of 0.71 (5-Low 22.1% vs 3-Good 31.0%), which the Module 4
-fairness gate must check on predictions, not just labels.
+Interpretation: every group keeps its share between training and the independent holdout (ratios 0.97-1.02) and
+across the 60/20/20 split (min/max ratio 0.84 or higher), so there is no sampling bias. The risks are (1) large Unknown
+shares for age (29.0%) and income (25.1%), which must be audited as their own groups, and (2) a credit-rating base-rate
+ratio of 0.71 (5-Low 22.1% vs 3-Good 31.0%), which the Module 4 fairness gate must check on predictions, not just labels.
+
+k-anonymity (k = 5) in the restricted fairness table: 80 classes / 179 records below k before suppression; 0 after
+(309 cells set to `Suppressed`, 7 records withheld).

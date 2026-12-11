@@ -13,10 +13,10 @@
       "name": "retainright_pandas"
     }
   },
-  "id": "72e6234a-1257-4820-ba3a-c24ab57e5988",
+  "id": "7d10926f-7726-4073-a51e-1404da3a3a5a",
   "name": "processed_churn_suite_validation",
   "suite": {
-    "id": "44a401c1-146e-4c4e-842a-ecbde6314c79",
+    "id": "4a41fd13-a0c7-4363-9756-793a50ff5ed9",
     "name": "processed_churn_suite"
   }
 }

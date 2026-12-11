@@ -65,7 +65,7 @@ def representation_report(processed: pd.DataFrame, fairness: pd.DataFrame,
             "groups": {str(k): {kk: (round(float(vv), 4) if pd.notna(vv) else None)
                                 for kk, vv in v.items()} for k, v in g.iterrows()},
             "base_rate_ratio_known_groups": round(base_ratio, 3),
-            "min_split_ratio": round(float(g["split_ratio"].min()), 3),
+            "min_split_ratio": round(float(g.drop(index="Suppressed", errors="ignore")["split_ratio"].min()), 3),
             "unknown_share": round(unknown_share, 4),
             "flags": flags,
             "status": "review" if flags else "pass",

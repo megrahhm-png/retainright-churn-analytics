@@ -54,7 +54,7 @@
         }
       },
       "base_rate_ratio_known_groups": 0.818,
-      "min_split_ratio": 0.644,
+      "min_split_ratio": 0.953,
       "unknown_share": 0.2902,
       "flags": [
         "Unknown = 29.0% (missing not at random check)"
@@ -105,7 +105,7 @@
         }
       },
       "base_rate_ratio_known_groups": 0.969,
-      "min_split_ratio": 0.579,
+      "min_split_ratio": 0.952,
       "unknown_share": 0.2508,
       "flags": [
         "Unknown = 25.1% (missing not at random check)"
@@ -223,7 +223,7 @@
         }
       },
       "base_rate_ratio_known_groups": 0.887,
-      "min_split_ratio": 0.75,
+      "min_split_ratio": 0.91,
       "unknown_share": 0.0,
       "flags": [],
       "status": "pass"

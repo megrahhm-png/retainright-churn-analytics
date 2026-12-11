@@ -1,7 +1,7 @@
 {
-  "run_id": "a80dbc16c7fb",
-  "finished_utc": "2026-12-11T09:48:43+00:00",
-  "seconds": 7.0,
+  "run_id": "09bd88ee5afe",
+  "finished_utc": "2026-12-11T09:54:59+00:00",
+  "seconds": 6.7,
   "lineage": [
     {
       "stage": "ingest",

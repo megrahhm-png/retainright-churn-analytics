@@ -1,14 +1,14 @@
-09:48:36.961 | INFO    | Flow run 'pragmatic-hog' - Beginning flow run 'pragmatic-hog' for flow 'retainright-etl'
-09:48:37.499 | INFO    | Task run '1 ingest-585' - ingested 71047 rows x 59 columns
-09:48:37.502 | INFO    | Task run '1 ingest-585' - Finished in state Completed()
-09:48:39.245 | INFO    | Task run '2 validate_raw-d8a' - raw suite: 9/12 passed, 3 warnings
-09:48:39.248 | INFO    | Task run '2 validate_raw-d8a' - Finished in state Completed()
-09:48:39.635 | INFO    | Task run '3 anonymize-e53' - Finished in state Completed()
-09:48:40.316 | INFO    | Task run '4 clean-75a' - Finished in state Completed()
-09:48:40.512 | INFO    | Task run '5 transform-4b4' - Finished in state Completed()
-09:48:40.891 | INFO    | Task run '6 integrate-27c' - Finished in state Completed()
-09:48:42.320 | INFO    | Task run '7 validate_processed-99f' - processed suite: 26/26 passed
-09:48:42.322 | INFO    | Task run '7 validate_processed-99f' - Finished in state Completed()
-09:48:43.457 | INFO    | Task run '8 bias_scan-5bc' - Finished in state Completed()
-09:48:43.944 | INFO    | Task run '9 publish-e33' - Finished in state Completed()
-09:48:43.978 | INFO    | Flow run 'pragmatic-hog' - Finished in state Completed()
+09:54:53.062 | INFO    | Flow run 'beautiful-shrimp' - Beginning flow run 'beautiful-shrimp' for flow 'retainright-etl'
+09:54:53.603 | INFO    | Task run '1 ingest-d35' - ingested 71047 rows x 59 columns
+09:54:53.606 | INFO    | Task run '1 ingest-d35' - Finished in state Completed()
+09:54:55.277 | INFO    | Task run '2 validate_raw-b7d' - raw suite: 9/12 passed, 3 warnings
+09:54:55.280 | INFO    | Task run '2 validate_raw-b7d' - Finished in state Completed()
+09:54:55.679 | INFO    | Task run '3 anonymize-ea0' - Finished in state Completed()
+09:54:56.365 | INFO    | Task run '4 clean-64d' - Finished in state Completed()
+09:54:56.568 | INFO    | Task run '5 transform-7e5' - Finished in state Completed()
+09:54:56.922 | INFO    | Task run '6 integrate-057' - Finished in state Completed()
+09:54:58.252 | INFO    | Task run '7 validate_processed-8db' - processed suite: 26/26 passed
+09:54:58.254 | INFO    | Task run '7 validate_processed-8db' - Finished in state Completed()
+09:54:59.364 | INFO    | Task run '8 bias_scan-d3f' - Finished in state Completed()
+09:54:59.796 | INFO    | Task run '9 publish-8d9' - Finished in state Completed()
+09:54:59.821 | INFO    | Flow run 'beautiful-shrimp' - Finished in state Completed()
