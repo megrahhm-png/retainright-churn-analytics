@@ -1,0 +1,288 @@
+[
+  {
+    "suite": "raw_cell2cell_suite",
+    "evaluated": 12,
+    "passed": 9,
+    "warnings_failed": 3,
+    "critical_failed": 0,
+    "gate_passed": true,
+    "results": [
+      {
+        "expectation": "expect_table_columns_to_match_set",
+        "column": "(table)",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": null
+      },
+      {
+        "expectation": "expect_table_row_count_to_be_between",
+        "column": "(table)",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_unique",
+        "column": "CustomerID",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "CustomerID",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_in_set",
+        "column": "Churn",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_in_set",
+        "column": "CreditRating",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_in_set",
+        "column": "PrizmCode",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "MonthsInService",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "MonthlyRevenue",
+        "severity": "warning",
+        "success": true,
+        "unexpected_count": 216
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "MonthlyRevenue",
+        "severity": "warning",
+        "success": false,
+        "unexpected_count": 3
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "AgeHH1",
+        "severity": "warning",
+        "success": false,
+        "unexpected_count": 1244
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "CurrentEquipmentDays",
+        "severity": "warning",
+        "success": false,
+        "unexpected_count": 107
+      }
+    ]
+  },
+  {
+    "suite": "processed_churn_suite",
+    "evaluated": 26,
+    "passed": 26,
+    "warnings_failed": 0,
+    "critical_failed": 0,
+    "gate_passed": true,
+    "results": [
+      {
+        "expectation": "expect_table_columns_to_match_set",
+        "column": "(table)",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": null
+      },
+      {
+        "expectation": "expect_table_row_count_to_be_between",
+        "column": "(table)",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_unique",
+        "column": "customer_key",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_match_regex",
+        "column": "customer_key",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_in_set",
+        "column": "Churn",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_mean_to_be_between",
+        "column": "Churn",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_in_set",
+        "column": "split",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "MonthlyRevenue",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "MonthlyRevenue",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "TotalRecurringCharge",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "TotalRecurringCharge",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "CurrentEquipmentDays",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "CurrentEquipmentDays",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_in_set",
+        "column": "handset_over_1yr",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_in_set",
+        "column": "contract_window_11_16",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "MonthlyMinutes",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "OverageMinutes",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "PercChangeMinutes",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "PercChangeRevenues",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "DroppedCalls",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "BlockedCalls",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "CustomerCareCalls",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "MonthsInService",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "HandsetPrice",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "Handsets",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "HandsetModels",
+        "severity": "critical",
+        "success": true,
+        "unexpected_count": 0
+      }
+    ]
+  }
+]

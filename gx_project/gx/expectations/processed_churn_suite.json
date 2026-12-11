@@ -1,0 +1,382 @@
+{
+  "expectations": [
+    {
+      "id": "bcffd930-01a4-4b8c-a929-91ca33c07d52",
+      "kwargs": {
+        "column_set": [
+          "customer_key",
+          "source_file",
+          "Churn",
+          "MonthlyRevenue",
+          "MonthlyMinutes",
+          "TotalRecurringCharge",
+          "DirectorAssistedCalls",
+          "OverageMinutes",
+          "RoamingCalls",
+          "PercChangeMinutes",
+          "PercChangeRevenues",
+          "DroppedCalls",
+          "BlockedCalls",
+          "UnansweredCalls",
+          "CustomerCareCalls",
+          "ThreewayCalls",
+          "ReceivedCalls",
+          "OutboundCalls",
+          "InboundCalls",
+          "PeakCallsInOut",
+          "OffPeakCallsInOut",
+          "DroppedBlockedCalls",
+          "CallForwardingCalls",
+          "CallWaitingCalls",
+          "MonthsInService",
+          "UniqueSubs",
+          "ActiveSubs",
+          "Handsets",
+          "HandsetModels",
+          "CurrentEquipmentDays",
+          "HandsetRefurbished",
+          "HandsetWebCapable",
+          "OptOutMailings",
+          "RetentionCalls",
+          "RetentionOffersAccepted",
+          "NewCellphoneUser",
+          "NotNewCellphoneUser",
+          "ReferralsMadeBySubscriber",
+          "AdjustmentsToCreditRating",
+          "HandsetPrice",
+          "MadeCallToRetentionTeam",
+          "service_metro",
+          "usage_missing",
+          "change_missing",
+          "MonthlyRevenue_was_negative",
+          "TotalRecurringCharge_was_negative",
+          "CurrentEquipmentDays_was_negative",
+          "handset_price_unknown",
+          "handset_over_1yr",
+          "contract_window_11_16",
+          "tenure_band",
+          "minutes_falling_sharply",
+          "any_care_call",
+          "drop_block_per_100_min",
+          "overage_share",
+          "revenue_per_minute",
+          "metro_customers",
+          "metro_avg_dropped_calls",
+          "metro_avg_revenue",
+          "split"
+        ]
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_table_columns_to_match_set"
+    },
+    {
+      "id": "577462d7-3fd0-4cc4-bb7f-c66dba9b0d0f",
+      "kwargs": {
+        "max_value": 200000,
+        "min_value": 5000
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "645f1406-9ba7-47c4-ae89-ac0f2cf23f90",
+      "kwargs": {
+        "column": "customer_key"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "9be0d4fd-cc8e-43d0-891e-737d6d151b3c",
+      "kwargs": {
+        "column": "customer_key",
+        "regex": "^[0-9a-f]{16}$"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "id": "48c54ade-1b8c-4869-ab24-d9bc5cc4f8a3",
+      "kwargs": {
+        "column": "Churn",
+        "value_set": [
+          0,
+          1
+        ]
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "d1038922-d9fb-4bce-94b5-a76e64225285",
+      "kwargs": {
+        "column": "Churn",
+        "max_value": 0.31,
+        "min_value": 0.27
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_mean_to_be_between"
+    },
+    {
+      "id": "23080520-6cb2-4e21-be40-2252c5c14437",
+      "kwargs": {
+        "column": "split",
+        "value_set": [
+          "train",
+          "validation",
+          "test",
+          "holdout_scoring"
+        ]
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "01cda1ee-dffe-4b1c-be8c-d0bc02d1bba2",
+      "kwargs": {
+        "column": "MonthlyRevenue",
+        "min_value": 0.0
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "bc59a750-2f44-4aee-ad7d-1c3adefdc640",
+      "kwargs": {
+        "column": "TotalRecurringCharge",
+        "min_value": 0.0
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "f1fdb9cb-7bfd-44ab-8309-e9b5dac03bed",
+      "kwargs": {
+        "column": "CurrentEquipmentDays",
+        "min_value": 0.0
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "ce5586c5-00ad-4eae-a3b2-abc306137fc3",
+      "kwargs": {
+        "column": "handset_over_1yr",
+        "value_set": [
+          0,
+          1
+        ]
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "18957cd1-acfc-4ea1-b55a-078ca55c6833",
+      "kwargs": {
+        "column": "contract_window_11_16",
+        "value_set": [
+          0,
+          1
+        ]
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "de8bebba-67ba-497d-87ba-e7c44d947af2",
+      "kwargs": {
+        "column": "MonthlyRevenue"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "3a9efdf9-dc9f-4f4f-b1e9-cf44caa3df04",
+      "kwargs": {
+        "column": "MonthlyMinutes"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "32295d79-7f32-47bd-8a55-17732516a973",
+      "kwargs": {
+        "column": "TotalRecurringCharge"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "6405b5e9-2def-4beb-a76f-bec23af3a4fd",
+      "kwargs": {
+        "column": "OverageMinutes"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "ffc201c7-f8ab-4253-9195-c8f34fa35b0f",
+      "kwargs": {
+        "column": "PercChangeMinutes"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "0d04dde8-c4f0-413f-8c3d-b3844068f410",
+      "kwargs": {
+        "column": "PercChangeRevenues"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "b950b472-0b4d-494c-b65e-ab2e2cfd21ff",
+      "kwargs": {
+        "column": "DroppedCalls"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "ed545347-300f-41eb-b85b-c41a2baaf56a",
+      "kwargs": {
+        "column": "BlockedCalls"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "be65cf3c-9eea-4263-b2f4-a2aed7546145",
+      "kwargs": {
+        "column": "CustomerCareCalls"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "633e6e4f-c34b-4ca7-be01-df19d894a075",
+      "kwargs": {
+        "column": "MonthsInService"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "bfbc3ba6-1d74-4e7a-a617-09a462c6895c",
+      "kwargs": {
+        "column": "CurrentEquipmentDays"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "11510ce0-472c-444a-a921-cff7fe4161eb",
+      "kwargs": {
+        "column": "HandsetPrice"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "0ecc490d-ccf2-4069-a063-12e3fd434920",
+      "kwargs": {
+        "column": "Handsets"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "2884816b-8169-486a-a80f-bbb9c0d2537b",
+      "kwargs": {
+        "column": "HandsetModels"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    }
+  ],
+  "id": "44a401c1-146e-4c4e-842a-ecbde6314c79",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "processed_churn_suite",
+  "notes": null
+}

@@ -1,0 +1,31 @@
+# RetainRight data access policy (Module 3 Data Governance Framework, docs/DATA_GOVERNANCE.md)
+# Zones follow the Module 2 architecture: raw -> interim -> processed -> restricted fairness store.
+# Actions: read, write. Anything not listed is denied (default deny, least privilege).
+zones:
+  raw:            {description: "Original Kaggle extracts with CustomerID", retention_days: 365}
+  interim:        {description: "Pseudonymized, not yet cleaned", retention_days: 90}
+  processed:      {description: "Analysis-ready feature table, no demographics", retention_days: 730}
+  fairness:       {description: "Protected attributes keyed by customer_key, audit use only", retention_days: 730}
+  audit:          {description: "Privacy audit log (append only)", retention_days: 1095}
+
+roles:
+  pipeline_service:          # the Prefect flow / Docker container identity
+    raw: [read]
+    interim: [read, write]
+    processed: [read, write]
+    fairness: [write]
+    audit: [write]
+  data_engineer:
+    interim: [read]
+    processed: [read]
+    audit: [read]
+  data_scientist:
+    processed: [read]
+  fairness_auditor:          # AI Ethics and Data Privacy Committee delegate
+    processed: [read]
+    fairness: [read]
+    audit: [read]
+  data_steward:              # Chief Privacy & Compliance Officer office; holds the hashing salt
+    raw: [read]
+    audit: [read]
+  retention_agent: {}        # sees scores and reason codes in the CRM only, never these zones

@@ -23,13 +23,22 @@ Traceability: this repository implements the structure proposed in Section 4 of 
 ## Data
 Telecom Churn (Cell2Cell), Kaggle (jpacse, 2018): `cell2celltrain.csv` (51,047 x 58, labelled) and `cell2cellholdout.csv` (20,000 x 58, churn label blank). Download with the Kaggle API into `data/raw/`, then `dvc add data/raw`.
 
+## Module 3 data pipeline
+Prefect DAG `pipeline/retainright_flow.py`: ingest -> validate_raw (Great Expectations) -> anonymize -> clean -> transform -> integrate -> validate_processed -> bias_scan (Fairlearn) -> publish.
+See `docs/PIPELINE.md`, `docs/DATA_LINEAGE.md`, `docs/ANONYMIZATION_PLAN.md`, `docs/DATA_GOVERNANCE.md`, `docs/BIAS_DETECTION_REPORT.md`.
+
+```bash
+cp .env.example .env   # set RR_HASH_SALT
+docker build -t retainright-pipeline . && docker run --env-file .env -v $PWD/data:/app/data -v $PWD/reports:/app/reports -v $PWD/logs:/app/logs retainright-pipeline
+```
+
 ## Quick start
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 kaggle datasets download -d jpacse/datasets-for-churn-telecom -p data/raw --unzip
-pytest -q
-dvc repro
+RR_HASH_SALT=dev python -m pytest
+RR_HASH_SALT=dev python -m pipeline.retainright_flow   # or: dvc repro
 ```
 
 ## Branching and versioning

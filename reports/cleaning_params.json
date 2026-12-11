@@ -1,0 +1,22 @@
+{
+  "medians": {
+    "MonthlyRevenue": 48.46,
+    "MonthlyMinutes": 366.0,
+    "TotalRecurringCharge": 45.0,
+    "DirectorAssistedCalls": 0.25,
+    "OverageMinutes": 3.0,
+    "RoamingCalls": 0.0,
+    "PercChangeMinutes": -5.0,
+    "PercChangeRevenues": -0.3,
+    "Handsets": 1.0,
+    "HandsetModels": 1.0,
+    "CurrentEquipmentDays": 330.0,
+    "HandsetPrice": 60.0
+  },
+  "caps": {
+    "MonthlyRevenue": 454.49578000001475,
+    "MonthlyMinutes": 3804.4400000000314,
+    "OverageMinutes": 1040.5500000000393,
+    "TotalRecurringCharge": 200.0
+  }
+}

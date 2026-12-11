@@ -1,0 +1,20 @@
+{
+  "actions": [
+    {
+      "name": "update_data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    }
+  ],
+  "id": "673d3a06-af41-41c1-bd16-fddbfbb4e2f2",
+  "name": "processed_churn_suite_checkpoint",
+  "result_format": {
+    "result_format": "SUMMARY"
+  },
+  "validation_definitions": [
+    {
+      "id": "72e6234a-1257-4820-ba3a-c24ab57e5988",
+      "name": "processed_churn_suite_validation"
+    }
+  ]
+}

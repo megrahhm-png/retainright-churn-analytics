@@ -1,20 +1,33 @@
+# Module 3: DVC tracks data versions; Prefect (pipeline/retainright_flow.py) orchestrates execution.
 stages:
-  ingest:
-    cmd: python -m src.data.ingest
-    deps: [src/data/ingest.py, data/raw]
-    outs: [data/interim/train.parquet]
-  clean:
-    cmd: python -m src.data.clean
-    deps: [src/data/clean.py, src/data/validate.py, data/interim/train.parquet]
-    outs: [data/processed/clean.parquet]
-  features:
-    cmd: python -m src.features.build_features
-    deps: [src/features/build_features.py, data/processed/clean.parquet]
-    params: [features]
-    outs: [data/processed/features.parquet]
+  etl:
+    cmd: python -m pipeline.retainright_flow
+    deps:
+      - data/raw/cell2celltrain.csv
+      - data/raw/cell2cellholdout.csv
+      - pipeline/retainright_flow.py
+      - src/data
+      - src/privacy
+      - src/features
+      - src/fairness/representation.py
+      - src/governance
+      - configs/access_policy.yaml
+    params:
+      - split
+    outs:
+      - data/processed/churn_features.parquet
+      - data/processed/dashboard_segment_feed.parquet
+      - data/restricted/fairness_attributes.parquet
+    metrics:
+      - reports/validation_summary.json:
+          cache: false
+      - reports/bias_report.json:
+          cache: false
+      - reports/pipeline_manifest.json:
+          cache: false
   train:
     cmd: python -m src.models.train
-    deps: [src/models/train.py, data/processed/features.parquet]
+    deps: [src/models/train.py, data/processed/churn_features.parquet]
     params: [split, model]
     outs: [models/model.joblib]
   evaluate:
@@ -23,6 +36,6 @@ stages:
     metrics: [reports/metrics.json]
   fairness_audit:
     cmd: python -m src.fairness.audit
-    deps: [src/fairness/audit.py, models/model.joblib]
+    deps: [src/fairness/audit.py, models/model.joblib, data/restricted/fairness_attributes.parquet]
     params: [fairness]
     metrics: [reports/fairness.json]

@@ -1,0 +1,282 @@
+{
+  "rows_labelled": 51041,
+  "rows_holdout": 19999,
+  "attributes": {
+    "hh_age_band": {
+      "groups": {
+        "18-34": {
+          "count": 10266.0,
+          "base_rate": 0.3044,
+          "share": 0.2011,
+          "holdout_share": 0.2014,
+          "rep_ratio": 0.9986,
+          "split_ratio": 0.9858
+        },
+        "35-49": {
+          "count": 14123.0,
+          "base_rate": 0.2773,
+          "share": 0.2767,
+          "holdout_share": 0.2777,
+          "rep_ratio": 0.9963,
+          "split_ratio": 0.9786
+        },
+        "50-64": {
+          "count": 10039.0,
+          "base_rate": 0.2754,
+          "share": 0.1967,
+          "holdout_share": 0.199,
+          "rep_ratio": 0.9883,
+          "split_ratio": 0.9916
+        },
+        "65+": {
+          "count": 1690.0,
+          "base_rate": 0.2491,
+          "share": 0.0331,
+          "holdout_share": 0.0326,
+          "rep_ratio": 1.0156,
+          "split_ratio": 0.9534
+        },
+        "Suppressed": {
+          "count": 109.0,
+          "base_rate": 0.2477,
+          "share": 0.0021,
+          "holdout_share": 0.0032,
+          "rep_ratio": 0.6779,
+          "split_ratio": 0.6437
+        },
+        "Unknown": {
+          "count": 14814.0,
+          "base_rate": 0.3007,
+          "share": 0.2902,
+          "holdout_share": 0.2861,
+          "rep_ratio": 1.0144,
+          "split_ratio": 0.9766
+        }
+      },
+      "base_rate_ratio_known_groups": 0.818,
+      "min_split_ratio": 0.644,
+      "unknown_share": 0.2902,
+      "flags": [
+        "Unknown = 29.0% (missing not at random check)"
+      ],
+      "status": "review"
+    },
+    "income_band": {
+      "groups": {
+        "High": {
+          "count": 14041.0,
+          "base_rate": 0.2878,
+          "share": 0.2751,
+          "holdout_share": 0.2793,
+          "rep_ratio": 0.9849,
+          "split_ratio": 0.9904
+        },
+        "Low": {
+          "count": 6222.0,
+          "base_rate": 0.2788,
+          "share": 0.1219,
+          "holdout_share": 0.1242,
+          "rep_ratio": 0.9818,
+          "split_ratio": 0.9518
+        },
+        "Middle": {
+          "count": 17913.0,
+          "base_rate": 0.2818,
+          "share": 0.351,
+          "holdout_share": 0.35,
+          "rep_ratio": 1.0028,
+          "split_ratio": 0.9961
+        },
+        "Suppressed": {
+          "count": 64.0,
+          "base_rate": 0.2188,
+          "share": 0.0013,
+          "holdout_share": 0.0014,
+          "rep_ratio": 0.8956,
+          "split_ratio": 0.5789
+        },
+        "Unknown": {
+          "count": 12801.0,
+          "base_rate": 0.3024,
+          "share": 0.2508,
+          "holdout_share": 0.2452,
+          "rep_ratio": 1.023,
+          "split_ratio": 0.9857
+        }
+      },
+      "base_rate_ratio_known_groups": 0.969,
+      "min_split_ratio": 0.579,
+      "unknown_share": 0.2508,
+      "flags": [
+        "Unknown = 25.1% (missing not at random check)"
+      ],
+      "status": "review"
+    },
+    "CreditRating": {
+      "groups": {
+        "1-Highest": {
+          "count": 8519.0,
+          "base_rate": 0.3084,
+          "share": 0.1669,
+          "holdout_share": 0.1695,
+          "rep_ratio": 0.9849,
+          "split_ratio": 0.9947
+        },
+        "2-High": {
+          "count": 18992.0,
+          "base_rate": 0.3008,
+          "share": 0.3721,
+          "holdout_share": 0.3679,
+          "rep_ratio": 1.0115,
+          "split_ratio": 0.9942
+        },
+        "3-Good": {
+          "count": 8410.0,
+          "base_rate": 0.3101,
+          "share": 0.1648,
+          "holdout_share": 0.164,
+          "rep_ratio": 1.0049,
+          "split_ratio": 0.9847
+        },
+        "4-Medium": {
+          "count": 5355.0,
+          "base_rate": 0.2611,
+          "share": 0.1049,
+          "holdout_share": 0.1032,
+          "rep_ratio": 1.0171,
+          "split_ratio": 0.9295
+        },
+        "5-Low": {
+          "count": 6499.0,
+          "base_rate": 0.221,
+          "share": 0.1273,
+          "holdout_share": 0.1315,
+          "rep_ratio": 0.9686,
+          "split_ratio": 0.9906
+        },
+        "6-VeryLow": {
+          "count": 1152.0,
+          "base_rate": 0.2743,
+          "share": 0.0226,
+          "holdout_share": 0.0229,
+          "rep_ratio": 0.9877,
+          "split_ratio": 0.8387
+        },
+        "7-Lowest": {
+          "count": 2114.0,
+          "base_rate": 0.2895,
+          "share": 0.0414,
+          "holdout_share": 0.0413,
+          "rep_ratio": 1.004,
+          "split_ratio": 0.9315
+        }
+      },
+      "base_rate_ratio_known_groups": 0.713,
+      "min_split_ratio": 0.839,
+      "unknown_share": 0.0,
+      "flags": [
+        "churn base-rate ratio 0.71 < 0.8"
+      ],
+      "status": "review"
+    },
+    "area_type": {
+      "groups": {
+        "Other": {
+          "count": 24644.0,
+          "base_rate": 0.2862,
+          "share": 0.4828,
+          "holdout_share": 0.482,
+          "rep_ratio": 1.0017,
+          "split_ratio": 0.9901
+        },
+        "Rural": {
+          "count": 2424.0,
+          "base_rate": 0.3172,
+          "share": 0.0475,
+          "holdout_share": 0.0482,
+          "rep_ratio": 0.9852,
+          "split_ratio": 0.9096
+        },
+        "Suburban": {
+          "count": 16371.0,
+          "base_rate": 0.2815,
+          "share": 0.3207,
+          "holdout_share": 0.3217,
+          "rep_ratio": 0.997,
+          "split_ratio": 0.9827
+        },
+        "Suppressed": {
+          "count": 18.0,
+          "base_rate": 0.2778,
+          "share": 0.0004,
+          "holdout_share": 0.0003,
+          "rep_ratio": 1.1755,
+          "split_ratio": 0.75
+        },
+        "Town": {
+          "count": 7584.0,
+          "base_rate": 0.2998,
+          "share": 0.1486,
+          "holdout_share": 0.1478,
+          "rep_ratio": 1.0056,
+          "split_ratio": 0.9714
+        }
+      },
+      "base_rate_ratio_known_groups": 0.887,
+      "min_split_ratio": 0.75,
+      "unknown_share": 0.0,
+      "flags": [],
+      "status": "pass"
+    }
+  },
+  "overall_status": "review",
+  "k_anonymity": {
+    "fairness_table_before": {
+      "quasi_identifiers": [
+        "hh_age_band",
+        "income_band",
+        "CreditRating",
+        "area_type"
+      ],
+      "k_threshold": 5,
+      "equivalence_classes": 520,
+      "min_class_size": 1,
+      "classes_below_k": 80,
+      "records_in_classes_below_k": 179,
+      "share_records_below_k": 0.0025
+    },
+    "suppression": {
+      "cells_suppressed": {
+        "hh_age_band": 179,
+        "income_band": 99,
+        "area_type": 31
+      },
+      "records_withheld": 7
+    },
+    "fairness_table_after": {
+      "quasi_identifiers": [
+        "hh_age_band",
+        "income_band",
+        "CreditRating",
+        "area_type"
+      ],
+      "k_threshold": 5,
+      "equivalence_classes": 466,
+      "min_class_size": 5,
+      "classes_below_k": 0,
+      "records_in_classes_below_k": 0,
+      "share_records_below_k": 0.0
+    },
+    "analytics_table": {
+      "quasi_identifiers": [
+        "service_metro"
+      ],
+      "k_threshold": 5,
+      "equivalence_classes": 42,
+      "min_class_size": 123,
+      "classes_below_k": 0,
+      "records_in_classes_below_k": 0,
+      "share_records_below_k": 0.0
+    }
+  }
+}

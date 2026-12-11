@@ -1,0 +1,11 @@
+# Minimal pinned runtime for the Module 3 data pipeline container (Python 3.11)
+pandas==2.2.3
+numpy==1.26.4
+pyarrow==17.0.0
+scikit-learn==1.5.2
+pyyaml==6.0.2
+great_expectations==1.25.0
+prefect==3.9.8
+fairlearn==0.10.0
+faker==40.69.0
+pytest==9.2.0

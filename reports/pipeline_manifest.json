@@ -1,0 +1,118 @@
+{
+  "run_id": "a80dbc16c7fb",
+  "finished_utc": "2026-12-11T09:48:43+00:00",
+  "seconds": 7.0,
+  "lineage": [
+    {
+      "stage": "ingest",
+      "rows": 71047,
+      "columns": 59,
+      "sha256": "e769efe3e3532dc6",
+      "note": "cell2celltrain.csv + cell2cellholdout.csv stacked with source_file"
+    },
+    {
+      "stage": "anonymize",
+      "rows": 71047,
+      "columns": 46,
+      "sha256": "a8f7b55784eb39bd",
+      "note": "CustomerID hashed; ServiceArea, age, income generalized; 13 fields dropped"
+    },
+    {
+      "stage": "clean",
+      "rows": 71047,
+      "columns": 52,
+      "sha256": "74a088fd3acbf261",
+      "note": "duplicates, negatives, missing blocks, HandsetPrice Unknown, caps"
+    },
+    {
+      "stage": "transform",
+      "rows": 71047,
+      "columns": 60,
+      "sha256": "c199929eb9ce2b55",
+      "note": "8 engineered drivers from the Module 2 root-cause analysis"
+    },
+    {
+      "stage": "integrate",
+      "rows": 71047,
+      "columns": 60,
+      "sha256": "77f283cce15379a1",
+      "note": "metro aggregates joined; stratified 60/20/20 split; protected attributes moved to restricted table"
+    },
+    {
+      "stage": "publish",
+      "rows": 71047,
+      "columns": 60,
+      "sha256": "77f283cce15379a1",
+      "note": "churn_features.parquet (model + scoring), dashboard feed, fairness table"
+    }
+  ],
+  "quality": {
+    "before": {
+      "rows": 71047,
+      "duplicate_keys": 0,
+      "duplicate_rows": 0,
+      "cells_missing": 2303,
+      "train_missing_revenue_block": 156,
+      "train_missing_change_block": 367,
+      "negative_values": {
+        "MonthlyRevenue": 3,
+        "TotalRecurringCharge": 8,
+        "CurrentEquipmentDays": 107
+      },
+      "handset_price_unknown": 40249
+    },
+    "after": {
+      "rows": 71047,
+      "duplicate_keys": 0,
+      "duplicate_rows": 0,
+      "cells_missing": 0,
+      "train_missing_revenue_block": 0,
+      "train_missing_change_block": 0,
+      "negative_values": {
+        "MonthlyRevenue": 0,
+        "TotalRecurringCharge": 0,
+        "CurrentEquipmentDays": 0
+      },
+      "handset_price_unknown": 0
+    }
+  },
+  "validation": [
+    {
+      "suite": "raw_cell2cell_suite",
+      "evaluated": 12,
+      "passed": 9,
+      "warnings_failed": 3,
+      "critical_failed": 0,
+      "gate_passed": true
+    },
+    {
+      "suite": "processed_churn_suite",
+      "evaluated": 26,
+      "passed": 26,
+      "warnings_failed": 0,
+      "critical_failed": 0,
+      "gate_passed": true
+    }
+  ],
+  "bias_overall": "review",
+  "outputs": {
+    "churn_features": [
+      71047,
+      60
+    ],
+    "fairness_attributes": [
+      71040,
+      5
+    ],
+    "dashboard_segment_feed": [
+      334,
+      6
+    ]
+  },
+  "split_counts": {
+    "train": 30627,
+    "holdout_scoring": 20000,
+    "test": 10210,
+    "validation": 10210
+  }
+}

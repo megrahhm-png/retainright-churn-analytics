@@ -2,6 +2,12 @@
 
 Sources: `cell2celltrain.csv` (51,047 rows, labelled) and `cell2cellholdout.csv` (20,000 rows, `Churn` blank). Profiles computed from the actual files (jpacse, 2018). Full version with formulas: `RetainRight_RAID_Log_and_Data_Dictionary.xlsx`.
 
+
+> **Module 3 update (Dec 11, 2026):** rules below are now implemented in code. Two were tightened after building against the data:
+> (1) "winsorize 1%/99%" is replaced by an upper cap at the training 99.9th percentile on `MonthlyRevenue`, `MonthlyMinutes`, `OverageMinutes` and `TotalRecurringCharge` only; scaling moves to the Module 4 model pipeline;
+> (2) `AgeHH1 = 0` (13,917 train rows) and `IncomeGroup = 0` (12,835) are treated as Unknown, not as values.
+> Derived fields, lineage and anonymization outputs are documented in `docs/DATA_LINEAGE.md` and `docs/ANONYMIZATION_PLAN.md`.
+
 | # | Field | Group | Type | Missing (train) | Privacy class | Model role | Preprocessing rule |
 |---|---|---|---|---|---|---|---|
 | 1 | `CustomerID` | Identifier | Integer | 0 | Direct identifier | Identifier | Pseudonymize (salted SHA-256); never a feature |

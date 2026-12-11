@@ -1,0 +1,228 @@
+{
+  "expectations": [
+    {
+      "id": "e120ce31-d516-4365-959f-b9f4e2dd027e",
+      "kwargs": {
+        "column_set": [
+          "CustomerID",
+          "source_file",
+          "Churn",
+          "MonthlyRevenue",
+          "MonthlyMinutes",
+          "TotalRecurringCharge",
+          "DirectorAssistedCalls",
+          "OverageMinutes",
+          "RoamingCalls",
+          "PercChangeMinutes",
+          "PercChangeRevenues",
+          "DroppedCalls",
+          "BlockedCalls",
+          "UnansweredCalls",
+          "CustomerCareCalls",
+          "ThreewayCalls",
+          "ReceivedCalls",
+          "OutboundCalls",
+          "InboundCalls",
+          "PeakCallsInOut",
+          "OffPeakCallsInOut",
+          "DroppedBlockedCalls",
+          "CallForwardingCalls",
+          "CallWaitingCalls",
+          "MonthsInService",
+          "UniqueSubs",
+          "ActiveSubs",
+          "ServiceArea",
+          "Handsets",
+          "HandsetModels",
+          "CurrentEquipmentDays",
+          "AgeHH1",
+          "AgeHH2",
+          "ChildrenInHH",
+          "HandsetRefurbished",
+          "HandsetWebCapable",
+          "TruckOwner",
+          "RVOwner",
+          "Homeownership",
+          "BuysViaMailOrder",
+          "RespondsToMailOffers",
+          "OptOutMailings",
+          "NonUSTravel",
+          "OwnsComputer",
+          "HasCreditCard",
+          "RetentionCalls",
+          "RetentionOffersAccepted",
+          "NewCellphoneUser",
+          "NotNewCellphoneUser",
+          "ReferralsMadeBySubscriber",
+          "IncomeGroup",
+          "OwnsMotorcycle",
+          "AdjustmentsToCreditRating",
+          "HandsetPrice",
+          "MadeCallToRetentionTeam",
+          "CreditRating",
+          "PrizmCode",
+          "Occupation",
+          "MaritalStatus"
+        ]
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_table_columns_to_match_set"
+    },
+    {
+      "id": "f495c2d8-8677-4556-b210-4abfa508c483",
+      "kwargs": {
+        "max_value": 200000,
+        "min_value": 5000
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "12885c39-4749-40cb-ac57-57850d3f5f74",
+      "kwargs": {
+        "column": "CustomerID"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "3886f199-c409-4c98-9a86-3e7ecc99a0d7",
+      "kwargs": {
+        "column": "CustomerID"
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "7e1375ed-f4ab-4e9f-88db-f15d46ca38d7",
+      "kwargs": {
+        "column": "Churn",
+        "value_set": [
+          "Yes",
+          "No"
+        ]
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "caeaabde-5af8-4583-a987-1acd04d23eb4",
+      "kwargs": {
+        "column": "CreditRating",
+        "value_set": [
+          "1-Highest",
+          "2-High",
+          "3-Good",
+          "4-Medium",
+          "5-Low",
+          "6-VeryLow",
+          "7-Lowest"
+        ]
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "d785ff1a-6ec7-478b-bfc3-d15b4b683d0b",
+      "kwargs": {
+        "column": "PrizmCode",
+        "value_set": [
+          "Other",
+          "Suburban",
+          "Town",
+          "Rural"
+        ]
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "c7509add-ce64-4487-adc1-23deae9c3e68",
+      "kwargs": {
+        "column": "MonthsInService",
+        "max_value": 120.0,
+        "min_value": 1.0
+      },
+      "meta": {
+        "severity": "critical"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "e3545ab3-20b1-4f65-b7bf-f41072ae45fa",
+      "kwargs": {
+        "column": "MonthlyRevenue",
+        "mostly": 0.99
+      },
+      "meta": {
+        "severity": "warning"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "f01b28b8-88e0-4c80-9ceb-0d6501904dcf",
+      "kwargs": {
+        "column": "AgeHH1",
+        "mostly": 0.99
+      },
+      "meta": {
+        "severity": "warning"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "8cb3de57-70a9-429d-be30-7b3000769c08",
+      "kwargs": {
+        "column": "CurrentEquipmentDays",
+        "min_value": 0.0
+      },
+      "meta": {
+        "severity": "warning"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "3e854ce6-b57c-41c0-8351-bddb6ae8b5b4",
+      "kwargs": {
+        "column": "MonthlyRevenue",
+        "min_value": 0.0
+      },
+      "meta": {
+        "severity": "warning"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "aadb3f47-6409-42f0-bef8-f1bd283d11f6",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "raw_cell2cell_suite",
+  "notes": null
+}

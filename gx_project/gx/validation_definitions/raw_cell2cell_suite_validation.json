@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "e8474267-9b96-4e61-ad55-717070fab8d9",
+      "name": "raw_cell2cell"
+    },
+    "batch_definition": {
+      "id": "17d47c43-216a-4dbf-8e15-cdb02ae0d352",
+      "name": "full"
+    },
+    "datasource": {
+      "id": "32a550fe-08a7-4aaa-a99f-950c2e030309",
+      "name": "retainright_pandas"
+    }
+  },
+  "id": "bbd643c9-5718-47ca-b6bc-578c06d94ca0",
+  "name": "raw_cell2cell_suite_validation",
+  "suite": {
+    "id": "aadb3f47-6409-42f0-bef8-f1bd283d11f6",
+    "name": "raw_cell2cell_suite"
+  }
+}

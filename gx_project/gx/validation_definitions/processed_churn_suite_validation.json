@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "04b1e72a-1262-4c45-8893-75543f938c56",
+      "name": "processed_churn_features"
+    },
+    "batch_definition": {
+      "id": "094c2e58-b973-4531-b225-957dded4f140",
+      "name": "full"
+    },
+    "datasource": {
+      "id": "32a550fe-08a7-4aaa-a99f-950c2e030309",
+      "name": "retainright_pandas"
+    }
+  },
+  "id": "72e6234a-1257-4820-ba3a-c24ab57e5988",
+  "name": "processed_churn_suite_validation",
+  "suite": {
+    "id": "44a401c1-146e-4c4e-842a-ecbde6314c79",
+    "name": "processed_churn_suite"
+  }
+}
