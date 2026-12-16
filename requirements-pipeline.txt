@@ -9,3 +9,9 @@ prefect==3.9.8
 fairlearn==0.10.0
 faker==40.69.0
 pytest==9.2.0
+# Module 4: model + API tests (tiny fake model in CI)
+xgboost==2.1.3
+shap==0.46.0
+fastapi==0.165.2
+httpx==0.28.1
+joblib==1.6.0

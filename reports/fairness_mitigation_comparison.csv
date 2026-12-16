@@ -1,0 +1,6 @@
+Option,Flag rate,Recall,Precision,Age band DP / recall,Income band DP / recall,Credit rating DP / recall,Area type DP / recall,Passes gate,Needs attribute at scoring
+champion,0.21733594515181195,0.35690006798096535,0.47318611987381703,0.90 / 0.78,0.80 / 0.88,0.64 / 0.69,0.72 / 0.79,False,False
+reweighing,0.20323212536728696,0.33786539768864715,0.4790361445783132,0.89 / 0.75,0.86 / 0.94,0.68 / 0.73,0.74 / 0.77,False,False
+threshold_optimizer_tpr,0.4824,0.6496,0.388,0.94 / 0.87,0.88 / 0.88,0.82 / 0.88,0.89 / 0.92,True,True
+threshold_optimizer_dp,0.492,0.6591,0.386,0.94 / 0.89,0.89 / 0.90,0.86 / 0.89,0.89 / 0.93,True,True
+group_thresholds_20pct_budget,0.2159,0.3542,0.4728,0.90 / 0.81,0.83 / 0.91,0.78 / 0.76,0.72 / 0.78,False,True

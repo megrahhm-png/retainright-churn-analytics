@@ -32,6 +32,28 @@ cp .env.example .env   # set RR_HASH_SALT
 docker build -t retainright-pipeline . && docker run --env-file .env -v $PWD/data:/app/data -v $PWD/reports:/app/reports -v $PWD/logs:/app/logs retainright-pipeline
 ```
 
+## Module 4 model, explainability and fairness
+```bash
+pip install -r requirements-model.txt
+python -m src.models.train            # baseline, LR, RF, XGBoost + CV tuning, MLflow tracking, calibrated champion
+python -m src.models.report_figures   # ROC, PR, confusion matrix, calibration, lift (reports/figures)
+python -m src.fairness.run_fairness   # fairness gate + reweighing / ThresholdOptimizer / group thresholds
+python -m src.fairness.plot_fairness
+python -m src.explain.run_xai         # SHAP, LR coefficients, LIME, counterfactuals, sensitivity, proxy check
+mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db --port 5000
+uvicorn src.api.app:app --port 8000   # POST /predict, POST /predict/batch, GET /health, GET /model-info
+```
+| Test split (n = 10,210) | ROC-AUC | Top-decile lift | Precision / recall at 20% |
+|---|---|---|---|
+| Majority-class baseline | 0.500 | 1.00 | 0 / 0 |
+| Logistic regression | 0.648 | 1.70 | 0.444 / 0.308 |
+| Random forest | 0.664 | 1.76 | 0.464 / 0.327 |
+| **XGBoost + isotonic (champion)** | **0.671** | **1.87** | **0.473 / 0.357** |
+
+The Module 1 targets were AUC 0.70 and lift 2.0, and both were missed. The fairness gate fails, most clearly on credit rating. The decision is conditional acceptance for a supervised pilot only. See `docs/MODEL_CARD.md`,
+`docs/FAIRNESS_METRICS_REPORT.md`, `docs/MODEL_VALIDATION_REPORT.md` and `notebooks/04_shap_analysis.ipynb`.
+The scoring API image is built with `docker build -f docker/api.Dockerfile -t retainright-api .`
+
 ## Quick start
 ```bash
 python -m venv .venv && source .venv/bin/activate

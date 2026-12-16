@@ -1,0 +1,56 @@
+feature,label,coefficient,odds_ratio_per_sd
+tenure_band_0-10,Tenure band 0-10,-0.770202262294367,0.46291942769601163
+tenure_band_37+,Tenure band 37+,0.4510799088126923,1.57000673445483
+CurrentEquipmentDays,Handset age (days),0.3873801807900167,1.473116435396587
+MonthsInService,Months in service,-0.3656852664725881,0.6937211041444749
+UniqueSubs,Lines on account,0.19795195185139744,1.218903826342444
+tenure_band_25-36,Tenure band 25-36,0.18732559379210448,1.2060198937215334
+revenue_per_minute,Revenue per minute,0.1480913289634119,1.1596187983097452
+ActiveSubs,Active lines,-0.14072752754409654,0.8687259833551416
+contract_window_11_16,In months 11-16 (contract window),0.132751953053298,1.1419667018433048
+PercChangeRevenues,Change in revenue vs prior period,0.12653109349978894,1.1348847381658373
+minutes_falling_sharply,Minutes falling sharply,0.11636246865598998,1.1234029967182024
+handset_over_1yr,Handset older than 1 year,-0.10047148931930526,0.9044108974155077
+OverageMinutes,Overage minutes,0.09694433421304759,1.101799039403326
+Handsets,Handsets owned,0.09257398619362699,1.096994300990689
+change_missing,Change data missing,0.08929081647603855,1.0933985884185335
+PercChangeMinutes,Change in minutes vs prior period,-0.0861093142561322,0.9174939305715792
+MonthlyMinutes,Monthly minutes,-0.0779661833635087,0.9249957062582035
+drop_block_per_100_min,Dropped/blocked per 100 min,0.07289414992785884,1.0756166767859243
+tenure_band_17-24,Tenure band 17-24,0.07228616021260421,1.0749629116702542
+RetentionCalls,Calls to retention team,0.07066950543777367,1.0732264717364843
+TotalRecurringCharge,Recurring plan charge,-0.06871745525229062,0.9335904238875146
+HandsetRefurbished,Refurbished handset,0.06847210642055492,1.0708707541159237
+tenure_band_11-16,Tenure band 11-16,0.06067859512282681,1.0625573481856632
+RoamingCalls,Roaming calls,0.056234895148867765,1.0578461374811219
+PeakCallsInOut,Peak calls,-0.05604105751951581,0.9455003151958177
+MadeCallToRetentionTeam,Called retention team,0.05310066247761926,1.0545357919623213
+MonthlyRevenue_was_negative,MonthlyRevenue_was_negative,-0.04907389665555833,0.9521107692972656
+DroppedCalls,Dropped calls,0.04871987776566519,1.0499262018695776
+any_care_call,Any care call,-0.047171462361506454,0.9539238215360658
+handset_price_unknown,Handset price unknown,-0.04610643633725602,0.9549403164318304
+HandsetWebCapable,Web-capable handset,-0.04387567501712027,0.9570729381534084
+OutboundCalls,Outbound calls,0.042724337116109734,1.043650159580705
+BlockedCalls,Blocked calls,0.04130643607030604,1.0421714155320931
+ThreewayCalls,Three-way calls,-0.04070299344719692,0.9601142478278082
+overage_share,Share of minutes in overage,0.03909833109122957,1.0398727304433806
+InboundCalls,Inbound calls,-0.03483025662379777,0.9657693352926929
+NotNewCellphoneUser,Not a new cellphone user,0.031335264386621195,1.0318313822183955
+CurrentEquipmentDays_was_negative,CurrentEquipmentDays_was_negative,-0.030858301724973662,0.9696129558256305
+CustomerCareCalls,Customer care calls,-0.02219964037781227,0.9780449582943047
+OffPeakCallsInOut,Off-peak calls,0.021258808254511735,1.0214863865387336
+AdjustmentsToCreditRating,Credit-rating adjustments,-0.018689038205852593,0.981484518981254
+RetentionOffersAccepted,Retention offers accepted,-0.017519107712884226,0.9826334596076735
+ReferralsMadeBySubscriber,Referrals made,-0.016697973170254884,0.9834406652509633
+MonthlyRevenue,Monthly revenue,0.014910394491739044,1.0150221089687461
+DroppedBlockedCalls,Dropped + blocked calls,-0.014510453271475123,0.9855943159935845
+UnansweredCalls,Unanswered calls,0.012545076394438434,1.012624095955051
+CallForwardingCalls,Call-forwarding calls,0.01166600137780821,1.011734314560656
+ReceivedCalls,Received calls,0.010884501694908545,1.0109439533883764
+TotalRecurringCharge_was_negative,TotalRecurringCharge_was_negative,-0.010649061967944863,0.9894074385554081
+CallWaitingCalls,Call-waiting calls,-0.010610176930126369,0.9894459124490989
+NewCellphoneUser,New cellphone user,-0.008758078042241633,0.9912801622048032
+HandsetPrice,Handset price,-0.008720956297886462,0.9913169609365813
+HandsetModels,Handset models owned,-0.00626906280738142,0.9937505467675757
+usage_missing,Usage data missing,-0.004593169119249093,0.9954173633500553
+DirectorAssistedCalls,Director-assisted calls,-0.0018127315656140074,0.998188910439929

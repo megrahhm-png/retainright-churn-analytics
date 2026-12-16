@@ -14,8 +14,8 @@ from sklearn.model_selection import train_test_split
 from src.governance.audit import audited
 
 
-@audited("transform", zone="interim")
-def transform(df: pd.DataFrame) -> pd.DataFrame:
+def derive_drivers(df: pd.DataFrame) -> pd.DataFrame:
+    """Pure function used by the pipeline, the model and the API (one definition, no train/serve skew)."""
     out = df.copy()
     out["handset_over_1yr"] = (out["CurrentEquipmentDays"] > 365).astype("int8")      # 33.4% vs 25.3%
     out["contract_window_11_16"] = out["MonthsInService"].between(11, 16).astype("int8")  # 35.1% churn
@@ -27,6 +27,11 @@ def transform(df: pd.DataFrame) -> pd.DataFrame:
     out["overage_share"] = out["OverageMinutes"] / (out["MonthlyMinutes"] + 1)
     out["revenue_per_minute"] = out["MonthlyRevenue"] / (out["MonthlyMinutes"] + 1)
     return out
+
+
+@audited("transform", zone="interim")
+def transform(df: pd.DataFrame) -> pd.DataFrame:
+    return derive_drivers(df)
 
 
 @audited("integrate", zone="processed")

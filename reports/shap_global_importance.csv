@@ -1,0 +1,56 @@
+feature,label,mean_abs_shap
+CurrentEquipmentDays,Handset age (days),0.270534
+PercChangeMinutes,Change in minutes vs prior period,0.14724235
+MonthsInService,Months in service,0.10452867
+UniqueSubs,Lines on account,0.09803341
+TotalRecurringCharge,Recurring plan charge,0.09427434
+revenue_per_minute,Revenue per minute,0.087231055
+drop_block_per_100_min,Dropped/blocked per 100 min,0.067486994
+contract_window_11_16,In months 11-16 (contract window),0.065050386
+MonthlyMinutes,Monthly minutes,0.054851457
+overage_share,Share of minutes in overage,0.05117657
+PercChangeRevenues,Change in revenue vs prior period,0.051154997
+HandsetRefurbished,Refurbished handset,0.041948006
+OffPeakCallsInOut,Off-peak calls,0.03907095
+InboundCalls,Inbound calls,0.0386186
+DroppedCalls,Dropped calls,0.03699654
+ReceivedCalls,Received calls,0.03627872
+CustomerCareCalls,Customer care calls,0.03489824
+MonthlyRevenue,Monthly revenue,0.030872833
+RetentionCalls,Calls to retention team,0.030384133
+PeakCallsInOut,Peak calls,0.03008001
+RoamingCalls,Roaming calls,0.02888497
+ActiveSubs,Active lines,0.028560262
+HandsetWebCapable,Web-capable handset,0.027174767
+OverageMinutes,Overage minutes,0.026153935
+Handsets,Handsets owned,0.024022168
+BlockedCalls,Blocked calls,0.021849692
+ThreewayCalls,Three-way calls,0.021759769
+UnansweredCalls,Unanswered calls,0.018451585
+OutboundCalls,Outbound calls,0.017968468
+handset_over_1yr,Handset older than 1 year,0.017794823
+tenure_band_11-16,Tenure band 11-16,0.016323276
+CallWaitingCalls,Call-waiting calls,0.0160631
+HandsetPrice,Handset price,0.015852567
+change_missing,Change data missing,0.011804161
+minutes_falling_sharply,Minutes falling sharply,0.010585732
+DirectorAssistedCalls,Director-assisted calls,0.010458118
+handset_price_unknown,Handset price unknown,0.009452866
+NotNewCellphoneUser,Not a new cellphone user,0.009368221
+tenure_band_0-10,Tenure band 0-10,0.009284555
+DroppedBlockedCalls,Dropped + blocked calls,0.009281549
+MadeCallToRetentionTeam,Called retention team,0.0057102856
+tenure_band_17-24,Tenure band 17-24,0.005464061
+NewCellphoneUser,New cellphone user,0.0038181313
+HandsetModels,Handset models owned,0.003444236
+any_care_call,Any care call,0.0023351978
+tenure_band_25-36,Tenure band 25-36,0.0014838832
+AdjustmentsToCreditRating,Credit-rating adjustments,0.0010415697
+CurrentEquipmentDays_was_negative,CurrentEquipmentDays_was_negative,0.00070209074
+tenure_band_37+,Tenure band 37+,0.0005735758
+ReferralsMadeBySubscriber,Referrals made,0.0005615446
+RetentionOffersAccepted,Retention offers accepted,9.756478e-05
+CallForwardingCalls,Call-forwarding calls,3.666608e-05
+usage_missing,Usage data missing,0.0
+TotalRecurringCharge_was_negative,TotalRecurringCharge_was_negative,0.0
+MonthlyRevenue_was_negative,MonthlyRevenue_was_negative,0.0

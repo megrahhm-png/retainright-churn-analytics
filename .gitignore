@@ -22,3 +22,7 @@ data/restricted/*
 logs/*.jsonl
 .prefect/
 gx_project/gx/uncommitted/
+# Module 4: keep the released model artifact
+!models/retainright_churn_model.joblib
+# Module 4: aggregate result tables (no customer rows)
+!reports/*.csv
