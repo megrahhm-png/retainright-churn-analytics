@@ -63,7 +63,7 @@ The Module 1 targets were AUC 0.70 and lift 2.0, and both were missed. The fairn
 The scoring API image is built with `docker build -f docker/api.Dockerfile -t retainright-api .`
 
 ## Module 5 dashboard and results presentation
-Live dashboard: LIVE_URL_PLACEHOLDER (Streamlit Community Cloud).
+Live dashboard: https://retainright-churn.streamlit.app (Streamlit Community Cloud).
 ```bash
 pip install -r dashboards/streamlit/requirements.txt
 python -m src.dashboard_assets

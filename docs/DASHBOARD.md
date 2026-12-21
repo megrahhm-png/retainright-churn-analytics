@@ -2,7 +2,7 @@
 
 Interactive Streamlit dashboard for the RetainRight churn early-warning model (Module 5: communicating results).
 
-**Live URL:** LIVE_URL_PLACEHOLDER
+**Live URL:** https://retainright-churn.streamlit.app
 
 ## Pages
 1. Overview and goals: Module 1 KPIs against results, risk by decile.

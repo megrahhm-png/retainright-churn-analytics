@@ -5,7 +5,8 @@
   with an Ethical compliance page showing fairness metrics for four groupings and five mitigation options.
 - Added `src/dashboard_assets.py` (aggregate-only JSON assets, groups under 50 suppressed), campaign simulation by
   budget and ranking rule, and `tests/test_dashboard.py` (10 tests; 36 in total).
-- Added `docs/DASHBOARD.md` and Module 5 screenshots; deployed to Streamlit Community Cloud.
+- Added `docs/DASHBOARD.md` and Module 5 screenshots; deployed to Streamlit Community Cloud at
+  https://retainright-churn.streamlit.app (Python 3.11; pinned `pyarrow==17.0.0` to match `numpy==1.26.4`).
 
 ## [0.5.0-module5-tuning] - 2026-12-21
 - Responded to the Module 4 feedback on test error: added 11 engineered behavioural ratio features (inside the pipeline, so the API contract is unchanged), a wider XGBoost search and a CatBoost candidate (MLflow experiment `retainright-churn-module5`, registry v3).
