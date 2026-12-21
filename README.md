@@ -62,6 +62,16 @@ The Module 1 targets were AUC 0.70 and lift 2.0, and both were missed. The fairn
 `docs/FAIRNESS_METRICS_REPORT.md`, `docs/MODEL_VALIDATION_REPORT.md` and `notebooks/04_shap_analysis.ipynb`.
 The scoring API image is built with `docker build -f docker/api.Dockerfile -t retainright-api .`
 
+## Module 5 dashboard and results presentation
+Live dashboard: LIVE_URL_PLACEHOLDER (Streamlit Community Cloud).
+```bash
+pip install -r dashboards/streamlit/requirements.txt
+python -m src.dashboard_assets
+streamlit run dashboards/streamlit/app.py
+```
+Seven pages (overview, campaign planner, drivers, sample customers, what-if, ethical compliance, limits) score
+customers through the Module 4 API. See `docs/DASHBOARD.md`.
+
 ## Quick start
 ```bash
 python -m venv .venv && source .venv/bin/activate

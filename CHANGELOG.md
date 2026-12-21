@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0-module5] - 2026-12-21
+- Added the Streamlit dashboard `dashboards/streamlit/app.py` (7 pages) that scores through the Module 4 FastAPI app,
+  with an Ethical compliance page showing fairness metrics for four groupings and five mitigation options.
+- Added `src/dashboard_assets.py` (aggregate-only JSON assets, groups under 50 suppressed), campaign simulation by
+  budget and ranking rule, and `tests/test_dashboard.py` (10 tests; 36 in total).
+- Added `docs/DASHBOARD.md` and Module 5 screenshots; deployed to Streamlit Community Cloud.
+
 ## [0.5.0-module5-tuning] - 2026-12-21
 - Responded to the Module 4 feedback on test error: added 11 engineered behavioural ratio features (inside the pipeline, so the API contract is unchanged), a wider XGBoost search and a CatBoost candidate (MLflow experiment `retainright-churn-module5`, registry v3).
 - Champion is now CatBoost + sigmoid calibration. Isotonic ties had pushed the flag rate to 25.7% on validation; sigmoid holds the 20% budget exactly. Test AUC 0.672, PR-AUC 0.450, lift 1.87, precision 0.481.

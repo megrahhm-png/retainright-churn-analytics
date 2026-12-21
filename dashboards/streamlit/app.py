@@ -416,17 +416,19 @@ def page_fairness():
     gkey = "champion" if opt == "champion" else "credit_group_thresholds"
     a = st.selectbox("Look inside a group", list(ATTR_NAMES), format_func=ATTR_NAMES.get, index=3)
     g = pd.DataFrame(F["groups"][gkey][a])
+    g = g[g["customers"] >= 50]  # never show groups under 50 customers (privacy and stability)
     left, r = st.columns(2)
     for col, metric, title in [(left, "selection_rate", "Share offered a retention call"),
                                (r, "recall", "Share of leavers caught")]:
         fig = go.Figure()
         fig.add_bar(x=g["group"], y=g[metric], marker_color=YELLOW, marker_line_color=BLACK, marker_line_width=0.8,
-                    text=[f"{v:.0%}" for v in g[metric]], textposition="outside", name=title)
+                    text=[f"{v:.0%}" for v in g[metric]], textposition="inside", insidetextanchor="middle",
+                    textfont=dict(color=BLACK, size=14), name=title)
         fig.add_scatter(x=g["group"], y=g["churn_rate"], mode="markers", marker=dict(color=BLACK, size=10,
                         symbol="diamond"), name="Actual churn rate")
         best = g[metric].max()
-        fig.add_hline(y=0.8 * best, line_dash="dot", line_color=BAD,
-                      annotation_text="80% of best group", annotation_position="bottom right")
+        fig.add_scatter(x=list(g["group"]), y=[0.8 * best] * len(g), mode="lines", line=dict(color=BAD, dash="dot"),
+                        name="80% of best group (gate)")
         base_layout(fig, title=f"{title}: {ATTR_NAMES[a]}", yaxis=dict(tickformat=".0%", range=[0, 0.6]),
                     legend=dict(orientation="h", y=-0.2))
         col.plotly_chart(fig, width="stretch")
