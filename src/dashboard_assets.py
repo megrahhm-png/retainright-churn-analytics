@@ -84,7 +84,7 @@ def main() -> None:
             "reason_code_coverage": xai["reason_code_coverage"],
             "counterfactuals": {k: v for k, v in xai["counterfactuals"].items() if k != "example"},
             "sensitivity": xai["sensitivity"], "proxy_check": xai["proxy_check"],
-            "models": {k: {s: {m: round(float(x), 4) for m, x in v[s].items() if isinstance(x, (int, float))}
+            "models": {k: {s: {m: round(float(x), 4) for m, x in v[s].items() if isinstance(x, int | float)}
                            for s in ("test",) if s in v} for k, v in res["results"].items()}}
     (OUT / "kpis.json").write_text(json.dumps(kpis, indent=1))
 
