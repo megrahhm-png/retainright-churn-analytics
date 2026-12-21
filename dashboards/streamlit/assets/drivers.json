@@ -1,0 +1,113 @@
+{
+ "shap": [
+  {
+   "feature": "CurrentEquipmentDays",
+   "label": "Handset age (days)",
+   "mean_abs_shap": 0.1698
+  },
+  {
+   "feature": "PercChangeMinutes",
+   "label": "Change in minutes vs prior period",
+   "mean_abs_shap": 0.1115
+  },
+  {
+   "feature": "tenure_band_11-16",
+   "label": "Tenure band 11-16",
+   "mean_abs_shap": 0.0856
+  },
+  {
+   "feature": "drop_block_per_100_min",
+   "label": "Dropped/blocked per 100 min",
+   "mean_abs_shap": 0.0773
+  },
+  {
+   "feature": "UniqueSubs",
+   "label": "Lines on account",
+   "mean_abs_shap": 0.0771
+  },
+  {
+   "feature": "tenure_band_0-10",
+   "label": "Tenure band 0-10",
+   "mean_abs_shap": 0.0662
+  },
+  {
+   "feature": "revenue_per_minute",
+   "label": "Revenue per minute",
+   "mean_abs_shap": 0.0662
+  },
+  {
+   "feature": "TotalRecurringCharge",
+   "label": "Recurring plan charge",
+   "mean_abs_shap": 0.055
+  },
+  {
+   "feature": "MonthsInService",
+   "label": "Months in service",
+   "mean_abs_shap": 0.049
+  },
+  {
+   "feature": "handset_price_x_age",
+   "label": "Handset price x handset age",
+   "mean_abs_shap": 0.0488
+  },
+  {
+   "feature": "peak_share",
+   "label": "Share of calls at peak",
+   "mean_abs_shap": 0.0477
+  },
+  {
+   "feature": "recurring_share",
+   "label": "Recurring charge share of bill",
+   "mean_abs_shap": 0.0449
+  },
+  {
+   "feature": "PercChangeRevenues",
+   "label": "Change in revenue vs prior period",
+   "mean_abs_shap": 0.0447
+  },
+  {
+   "feature": "equip_to_tenure",
+   "label": "Handset age relative to tenure",
+   "mean_abs_shap": 0.0432
+  },
+  {
+   "feature": "MonthlyMinutes",
+   "label": "Monthly minutes",
+   "mean_abs_shap": 0.0422
+  }
+ ],
+ "most_common_reason_codes": [
+  [
+   "Handset age (days)",
+   1120
+  ],
+  [
+   "Tenure band 11-16",
+   815
+  ],
+  [
+   "Change in minutes vs prior period",
+   539
+  ],
+  [
+   "Dropped/blocked per 100 min",
+   513
+  ],
+  [
+   "Revenue per minute",
+   388
+  ],
+  [
+   "Change in revenue vs prior period",
+   246
+  ],
+  [
+   "Monthly minutes",
+   237
+  ],
+  [
+   "Lines on account",
+   234
+  ]
+ ]
+}

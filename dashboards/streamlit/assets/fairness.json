@@ -1,0 +1,564 @@
+{
+ "groups": {
+  "champion": {
+   "hh_age_band": [
+    {
+     "group": "18-34",
+     "customers": 2076.0,
+     "churn_rate": 0.317,
+     "selection_rate": 0.1912,
+     "recall": 0.2918
+    },
+    {
+     "group": "35-49",
+     "customers": 2820.0,
+     "churn_rate": 0.2773,
+     "selection_rate": 0.2032,
+     "recall": 0.3504
+    },
+    {
+     "group": "50-64",
+     "customers": 2021.0,
+     "churn_rate": 0.2702,
+     "selection_rate": 0.2088,
+     "recall": 0.3681
+    },
+    {
+     "group": "65+",
+     "customers": 335.0,
+     "churn_rate": 0.2209,
+     "selection_rate": 0.2209,
+     "recall": 0.3108
+    },
+    {
+     "group": "Unknown",
+     "customers": 2929.0,
+     "churn_rate": 0.2991,
+     "selection_rate": 0.2031,
+     "recall": 0.3436
+    }
+   ],
+   "income_band": [
+    {
+     "group": "High",
+     "customers": 2792.0,
+     "churn_rate": 0.2951,
+     "selection_rate": 0.2024,
+     "recall": 0.3374
+    },
+    {
+     "group": "Low",
+     "customers": 1266.0,
+     "churn_rate": 0.2662,
+     "selection_rate": 0.1825,
+     "recall": 0.3175
+    },
+    {
+     "group": "Middle",
+     "customers": 3587.0,
+     "churn_rate": 0.283,
+     "selection_rate": 0.2094,
+     "recall": 0.3389
+    },
+    {
+     "group": "Unknown",
+     "customers": 2546.0,
+     "churn_rate": 0.2997,
+     "selection_rate": 0.2023,
+     "recall": 0.3447
+    }
+   ],
+   "CreditRating": [
+    {
+     "group": "1-Highest",
+     "customers": 1698.0,
+     "churn_rate": 0.3009,
+     "selection_rate": 0.2385,
+     "recall": 0.3483
+    },
+    {
+     "group": "2-High",
+     "customers": 3806.0,
+     "churn_rate": 0.3071,
+     "selection_rate": 0.2013,
+     "recall": 0.3524
+    },
+    {
+     "group": "3-Good",
+     "customers": 1697.0,
+     "churn_rate": 0.3052,
+     "selection_rate": 0.2151,
+     "recall": 0.3243
+    },
+    {
+     "group": "4-Medium",
+     "customers": 1029.0,
+     "churn_rate": 0.2507,
+     "selection_rate": 0.1681,
+     "recall": 0.314
+    },
+    {
+     "group": "5-Low",
+     "customers": 1292.0,
+     "churn_rate": 0.233,
+     "selection_rate": 0.1656,
+     "recall": 0.3189
+    },
+    {
+     "group": "6-VeryLow",
+     "customers": 248.0,
+     "churn_rate": 0.246,
+     "selection_rate": 0.2339,
+     "recall": 0.377
+    },
+    {
+     "group": "7-Lowest",
+     "customers": 438.0,
+     "churn_rate": 0.2808,
+     "selection_rate": 0.1941,
+     "recall": 0.3008
+    }
+   ],
+   "area_type": [
+    {
+     "group": "Other",
+     "customers": 4912.0,
+     "churn_rate": 0.2848,
+     "selection_rate": 0.2042,
+     "recall": 0.3488
+    },
+    {
+     "group": "Rural",
+     "customers": 509.0,
+     "churn_rate": 0.3104,
+     "selection_rate": 0.2692,
+     "recall": 0.4304
+    },
+    {
+     "group": "Suburban",
+     "customers": 3234.0,
+     "churn_rate": 0.2823,
+     "selection_rate": 0.1936,
+     "recall": 0.3143
+    },
+    {
+     "group": "Town",
+     "customers": 1550.0,
+     "churn_rate": 0.3032,
+     "selection_rate": 0.1929,
+     "recall": 0.3213
+    }
+   ]
+  },
+  "credit_group_thresholds": {
+   "hh_age_band": [
+    {
+     "group": "18-34",
+     "customers": 2076.0,
+     "churn_rate": 0.317,
+     "selection_rate": 0.1941,
+     "recall": 0.2888
+    },
+    {
+     "group": "35-49",
+     "customers": 2820.0,
+     "churn_rate": 0.2773,
+     "selection_rate": 0.1926,
+     "recall": 0.3312
+    },
+    {
+     "group": "50-64",
+     "customers": 2021.0,
+     "churn_rate": 0.2702,
+     "selection_rate": 0.2029,
+     "recall": 0.3608
+    },
+    {
+     "group": "65+",
+     "customers": 335.0,
+     "churn_rate": 0.2209,
+     "selection_rate": 0.206,
+     "recall": 0.2973
+    },
+    {
+     "group": "Unknown",
+     "customers": 2929.0,
+     "churn_rate": 0.2991,
+     "selection_rate": 0.2079,
+     "recall": 0.347
+    }
+   ],
+   "income_band": [
+    {
+     "group": "High",
+     "customers": 2792.0,
+     "churn_rate": 0.2951,
+     "selection_rate": 0.1923,
+     "recall": 0.3216
+    },
+    {
+     "group": "Low",
+     "customers": 1266.0,
+     "churn_rate": 0.2662,
+     "selection_rate": 0.1833,
+     "recall": 0.3116
+    },
+    {
+     "group": "Middle",
+     "customers": 3587.0,
+     "churn_rate": 0.283,
+     "selection_rate": 0.2049,
+     "recall": 0.3291
+    },
+    {
+     "group": "Unknown",
+     "customers": 2546.0,
+     "churn_rate": 0.2997,
+     "selection_rate": 0.2086,
+     "recall": 0.3526
+    }
+   ],
+   "CreditRating": [
+    {
+     "group": "1-Highest",
+     "customers": 1698.0,
+     "churn_rate": 0.3009,
+     "selection_rate": 0.2044,
+     "recall": 0.2994
+    },
+    {
+     "group": "2-High",
+     "customers": 3806.0,
+     "churn_rate": 0.3071,
+     "selection_rate": 0.1913,
+     "recall": 0.3439
+    },
+    {
+     "group": "3-Good",
+     "customers": 1697.0,
+     "churn_rate": 0.3052,
+     "selection_rate": 0.2163,
+     "recall": 0.3263
+    },
+    {
+     "group": "4-Medium",
+     "customers": 1029.0,
+     "churn_rate": 0.2507,
+     "selection_rate": 0.2012,
+     "recall": 0.3411
+    },
+    {
+     "group": "5-Low",
+     "customers": 1292.0,
+     "churn_rate": 0.233,
+     "selection_rate": 0.2051,
+     "recall": 0.3555
+    },
+    {
+     "group": "6-VeryLow",
+     "customers": 248.0,
+     "churn_rate": 0.246,
+     "selection_rate": 0.1855,
+     "recall": 0.3115
+    },
+    {
+     "group": "7-Lowest",
+     "customers": 438.0,
+     "churn_rate": 0.2808,
+     "selection_rate": 0.1826,
+     "recall": 0.3008
+    }
+   ],
+   "area_type": [
+    {
+     "group": "Other",
+     "customers": 4912.0,
+     "churn_rate": 0.2848,
+     "selection_rate": 0.2056,
+     "recall": 0.346
+    },
+    {
+     "group": "Rural",
+     "customers": 509.0,
+     "churn_rate": 0.3104,
+     "selection_rate": 0.2613,
+     "recall": 0.4114
+    },
+    {
+     "group": "Suburban",
+     "customers": 3234.0,
+     "churn_rate": 0.2823,
+     "selection_rate": 0.1865,
+     "recall": 0.3045
+    },
+    {
+     "group": "Town",
+     "customers": 1550.0,
+     "churn_rate": 0.3032,
+     "selection_rate": 0.189,
+     "recall": 0.3128
+    }
+   ]
+  }
+ },
+ "options": {
+  "champion": {
+   "performance": {
+    "roc_auc": 0.6723560661132659,
+    "pr_auc": 0.4500532617201043,
+    "top_decile_lift": 1.8660774983004755,
+    "brier": 0.18933877919898773,
+    "accuracy": 0.704309500489716,
+    "precision": 0.4813739719400097,
+    "recall": 0.33820530251529574,
+    "f1": 0.39728488720303456,
+    "flag_rate": 0.20244857982370226,
+    "tp": 995,
+    "fp": 1072,
+    "fn": 1947,
+    "tn": 6196
+   },
+   "fairness": {
+    "hh_age_band": {
+     "demographic_parity_ratio": 0.8657,
+     "disparate_impact_min": 0.9423,
+     "recall_ratio": 0.7926,
+     "equalized_odds_difference": 0.0763,
+     "demographic_parity_difference": 0.0297,
+     "base_rate_ratio": 0.6969,
+     "passes_gate": false
+    },
+    "income_band": {
+     "demographic_parity_ratio": 0.8715,
+     "disparate_impact_min": 0.8715,
+     "recall_ratio": 0.9199,
+     "equalized_odds_difference": 0.0276,
+     "demographic_parity_difference": 0.0269,
+     "base_rate_ratio": 0.8887,
+     "passes_gate": true
+    },
+    "CreditRating": {
+     "demographic_parity_ratio": 0.6944,
+     "disparate_impact_min": 0.823,
+     "recall_ratio": 0.7978,
+     "equalized_odds_difference": 0.0762,
+     "demographic_parity_difference": 0.0729,
+     "base_rate_ratio": 0.7585,
+     "passes_gate": false
+    },
+    "area_type": {
+     "demographic_parity_ratio": 0.7167,
+     "disparate_impact_min": 0.9447,
+     "recall_ratio": 0.7304,
+     "equalized_odds_difference": 0.116,
+     "demographic_parity_difference": 0.0763,
+     "base_rate_ratio": 0.9095,
+     "passes_gate": false
+    }
+   },
+   "passes_gate": false,
+   "needs_attribute_at_scoring": false
+  },
+  "reweighing": {
+   "performance": {
+    "roc_auc": 0.6715103260355124,
+    "pr_auc": 0.44908233393832836,
+    "top_decile_lift": 1.8456832087015635,
+    "brier": 0.18952575239050665,
+    "accuracy": 0.7012732615083251,
+    "precision": 0.47365853658536583,
+    "recall": 0.3300475866757308,
+    "f1": 0.3890224358974359,
+    "flag_rate": 0.2007835455435847,
+    "tp": 971,
+    "fp": 1079,
+    "fn": 1971,
+    "tn": 6189
+   },
+   "fairness": {
+    "hh_age_band": {
+     "demographic_parity_ratio": 0.9174,
+     "disparate_impact_min": 0.9174,
+     "recall_ratio": 0.7607,
+     "equalized_odds_difference": 0.085,
+     "demographic_parity_difference": 0.017,
+     "base_rate_ratio": 0.6969,
+     "passes_gate": false
+    },
+    "income_band": {
+     "demographic_parity_ratio": 0.8953,
+     "disparate_impact_min": 0.8953,
+     "recall_ratio": 0.9429,
+     "equalized_odds_difference": 0.0228,
+     "demographic_parity_difference": 0.0219,
+     "base_rate_ratio": 0.8887,
+     "passes_gate": true
+    },
+    "CreditRating": {
+     "demographic_parity_ratio": 0.758,
+     "disparate_impact_min": 0.9008,
+     "recall_ratio": 0.8519,
+     "equalized_odds_difference": 0.0647,
+     "demographic_parity_difference": 0.0576,
+     "base_rate_ratio": 0.7585,
+     "passes_gate": false
+    },
+    "area_type": {
+     "demographic_parity_ratio": 0.7249,
+     "disparate_impact_min": 0.9116,
+     "recall_ratio": 0.7211,
+     "equalized_odds_difference": 0.1165,
+     "demographic_parity_difference": 0.0713,
+     "base_rate_ratio": 0.9095,
+     "passes_gate": false
+    }
+   },
+   "passes_gate": false,
+   "needs_attribute_at_scoring": false
+  },
+  "threshold_optimizer_tpr": {
+   "performance": {
+    "flag_rate": 0.4594,
+    "precision": 0.3957,
+    "recall": 0.6309,
+    "roc_auc": 0.6723560661132659
+   },
+   "fairness": {
+    "hh_age_band": {
+     "demographic_parity_ratio": 0.9363,
+     "disparate_impact_min": 1.0,
+     "recall_ratio": 0.8569,
+     "equalized_odds_difference": 0.0964,
+     "demographic_parity_difference": 0.0305,
+     "base_rate_ratio": 0.6969,
+     "passes_gate": true
+    },
+    "income_band": {
+     "demographic_parity_ratio": 0.8578,
+     "disparate_impact_min": 0.8578,
+     "recall_ratio": 0.9095,
+     "equalized_odds_difference": 0.067,
+     "demographic_parity_difference": 0.0687,
+     "base_rate_ratio": 0.8887,
+     "passes_gate": true
+    },
+    "CreditRating": {
+     "demographic_parity_ratio": 0.8624,
+     "disparate_impact_min": 0.9691,
+     "recall_ratio": 0.8967,
+     "equalized_odds_difference": 0.0715,
+     "demographic_parity_difference": 0.0682,
+     "base_rate_ratio": 0.7585,
+     "passes_gate": true
+    },
+    "area_type": {
+     "demographic_parity_ratio": 0.8681,
+     "disparate_impact_min": 0.9538,
+     "recall_ratio": 0.884,
+     "equalized_odds_difference": 0.0793,
+     "demographic_parity_difference": 0.0669,
+     "base_rate_ratio": 0.9095,
+     "passes_gate": true
+    }
+   },
+   "passes_gate": true,
+   "needs_attribute_at_scoring": true
+  },
+  "threshold_optimizer_dp": {
+   "performance": {
+    "flag_rate": 0.4637,
+    "precision": 0.3937,
+    "recall": 0.6336,
+    "roc_auc": 0.6723560661132659
+   },
+   "fairness": {
+    "hh_age_band": {
+     "demographic_parity_ratio": 0.9352,
+     "disparate_impact_min": 1.0,
+     "recall_ratio": 0.855,
+     "equalized_odds_difference": 0.0985,
+     "demographic_parity_difference": 0.0313,
+     "base_rate_ratio": 0.6969,
+     "passes_gate": true
+    },
+    "income_band": {
+     "demographic_parity_ratio": 0.8566,
+     "disparate_impact_min": 0.8566,
+     "recall_ratio": 0.9117,
+     "equalized_odds_difference": 0.0693,
+     "demographic_parity_difference": 0.0701,
+     "base_rate_ratio": 0.8887,
+     "passes_gate": true
+    },
+    "CreditRating": {
+     "demographic_parity_ratio": 0.8923,
+     "disparate_impact_min": 1.0,
+     "recall_ratio": 0.9095,
+     "equalized_odds_difference": 0.0689,
+     "demographic_parity_difference": 0.0532,
+     "base_rate_ratio": 0.7585,
+     "passes_gate": true
+    },
+    "area_type": {
+     "demographic_parity_ratio": 0.8702,
+     "disparate_impact_min": 0.9547,
+     "recall_ratio": 0.8902,
+     "equalized_odds_difference": 0.075,
+     "demographic_parity_difference": 0.0663,
+     "base_rate_ratio": 0.9095,
+     "passes_gate": true
+    }
+   },
+   "passes_gate": true,
+   "needs_attribute_at_scoring": true
+  },
+  "group_thresholds_20pct_budget": {
+   "performance": {
+    "flag_rate": 0.1999,
+    "precision": 0.4777,
+    "recall": 0.3314,
+    "roc_auc": 0.6723560661132659
+   },
+   "fairness": {
+    "hh_age_band": {
+     "demographic_parity_ratio": 0.93,
+     "disparate_impact_min": 0.93,
+     "recall_ratio": 0.8003,
+     "equalized_odds_difference": 0.0721,
+     "demographic_parity_difference": 0.0145,
+     "base_rate_ratio": 0.6969,
+     "passes_gate": true
+    },
+    "income_band": {
+     "demographic_parity_ratio": 0.883,
+     "disparate_impact_min": 0.8943,
+     "recall_ratio": 0.8892,
+     "equalized_odds_difference": 0.0388,
+     "demographic_parity_difference": 0.0243,
+     "base_rate_ratio": 0.8887,
+     "passes_gate": true
+    },
+    "CreditRating": {
+     "demographic_parity_ratio": 0.8446,
+     "disparate_impact_min": 0.9562,
+     "recall_ratio": 0.8423,
+     "equalized_odds_difference": 0.0561,
+     "demographic_parity_difference": 0.0336,
+     "base_rate_ratio": 0.7585,
+     "passes_gate": true
+    },
+    "area_type": {
+     "demographic_parity_ratio": 0.719,
+     "disparate_impact_min": 0.9068,
+     "recall_ratio": 0.7517,
+     "equalized_odds_difference": 0.1006,
+     "demographic_parity_difference": 0.0729,
+     "base_rate_ratio": 0.9095,
+     "passes_gate": false
+    }
+   },
+   "passes_gate": false,
+   "needs_attribute_at_scoring": true
+  }
+ }
+}

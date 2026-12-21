@@ -1,0 +1,402 @@
+[
+ {
+  "budget_share": 0.05,
+  "contacts": 510,
+  "rule": "Current rule: highest monthly bill",
+  "churners_reached": 153,
+  "churners_total": 2942,
+  "churn_revenue_reached": 27842.8,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.3
+ },
+ {
+  "budget_share": 0.05,
+  "contacts": 510,
+  "rule": "Model: highest churn risk",
+  "churners_reached": 306,
+  "churners_total": 2942,
+  "churn_revenue_reached": 16238.34,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.6
+ },
+ {
+  "budget_share": 0.05,
+  "contacts": 510,
+  "rule": "Model: highest expected revenue at risk",
+  "churners_reached": 203,
+  "churners_total": 2942,
+  "churn_revenue_reached": 28427.08,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.398
+ },
+ {
+  "budget_share": 0.05,
+  "contacts": 510,
+  "rule": "Random selection",
+  "churners_reached": 129,
+  "churners_total": 2942,
+  "churn_revenue_reached": 7164.55,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2529
+ },
+ {
+  "budget_share": 0.1,
+  "contacts": 1021,
+  "rule": "Current rule: highest monthly bill",
+  "churners_reached": 289,
+  "churners_total": 2942,
+  "churn_revenue_reached": 43457.17,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2831
+ },
+ {
+  "budget_share": 0.1,
+  "contacts": 1021,
+  "rule": "Model: highest churn risk",
+  "churners_reached": 549,
+  "churners_total": 2942,
+  "churn_revenue_reached": 30634.04,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.5377
+ },
+ {
+  "budget_share": 0.1,
+  "contacts": 1021,
+  "rule": "Model: highest expected revenue at risk",
+  "churners_reached": 402,
+  "churners_total": 2942,
+  "churn_revenue_reached": 46797.59,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.3937
+ },
+ {
+  "budget_share": 0.1,
+  "contacts": 1021,
+  "rule": "Random selection",
+  "churners_reached": 273,
+  "churners_total": 2942,
+  "churn_revenue_reached": 14821.59,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2674
+ },
+ {
+  "budget_share": 0.15,
+  "contacts": 1532,
+  "rule": "Current rule: highest monthly bill",
+  "churners_reached": 404,
+  "churners_total": 2942,
+  "churn_revenue_reached": 54332.39,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2637
+ },
+ {
+  "budget_share": 0.15,
+  "contacts": 1532,
+  "rule": "Model: highest churn risk",
+  "churners_reached": 785,
+  "churners_total": 2942,
+  "churn_revenue_reached": 43710.49,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.5124
+ },
+ {
+  "budget_share": 0.15,
+  "contacts": 1532,
+  "rule": "Model: highest expected revenue at risk",
+  "churners_reached": 600,
+  "churners_total": 2942,
+  "churn_revenue_reached": 62872.57,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.3916
+ },
+ {
+  "budget_share": 0.15,
+  "contacts": 1532,
+  "rule": "Random selection",
+  "churners_reached": 428,
+  "churners_total": 2942,
+  "churn_revenue_reached": 23299.4,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2794
+ },
+ {
+  "budget_share": 0.2,
+  "contacts": 2042,
+  "rule": "Current rule: highest monthly bill",
+  "churners_reached": 567,
+  "churners_total": 2942,
+  "churn_revenue_reached": 67909.05,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2777
+ },
+ {
+  "budget_share": 0.2,
+  "contacts": 2042,
+  "rule": "Model: highest churn risk",
+  "churners_reached": 988,
+  "churners_total": 2942,
+  "churn_revenue_reached": 54749.08,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.4838
+ },
+ {
+  "budget_share": 0.2,
+  "contacts": 2042,
+  "rule": "Model: highest expected revenue at risk",
+  "churners_reached": 785,
+  "churners_total": 2942,
+  "churn_revenue_reached": 75621.31,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.3844
+ },
+ {
+  "budget_share": 0.2,
+  "contacts": 2042,
+  "rule": "Random selection",
+  "churners_reached": 567,
+  "churners_total": 2942,
+  "churn_revenue_reached": 31497.15,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2777
+ },
+ {
+  "budget_share": 0.25,
+  "contacts": 2552,
+  "rule": "Current rule: highest monthly bill",
+  "churners_reached": 696,
+  "churners_total": 2942,
+  "churn_revenue_reached": 77566.82,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2727
+ },
+ {
+  "budget_share": 0.25,
+  "contacts": 2552,
+  "rule": "Model: highest churn risk",
+  "churners_reached": 1171,
+  "churners_total": 2942,
+  "churn_revenue_reached": 64690.29,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.4589
+ },
+ {
+  "budget_share": 0.25,
+  "contacts": 2552,
+  "rule": "Model: highest expected revenue at risk",
+  "churners_reached": 979,
+  "churners_total": 2942,
+  "churn_revenue_reached": 87874.64,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.3836
+ },
+ {
+  "budget_share": 0.25,
+  "contacts": 2552,
+  "rule": "Random selection",
+  "churners_reached": 717,
+  "churners_total": 2942,
+  "churn_revenue_reached": 40260.23,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.281
+ },
+ {
+  "budget_share": 0.3,
+  "contacts": 3063,
+  "rule": "Current rule: highest monthly bill",
+  "churners_reached": 844,
+  "churners_total": 2942,
+  "churn_revenue_reached": 87522.44,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2755
+ },
+ {
+  "budget_share": 0.3,
+  "contacts": 3063,
+  "rule": "Model: highest churn risk",
+  "churners_reached": 1346,
+  "churners_total": 2942,
+  "churn_revenue_reached": 73220.98,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.4394
+ },
+ {
+  "budget_share": 0.3,
+  "contacts": 3063,
+  "rule": "Model: highest expected revenue at risk",
+  "churners_reached": 1142,
+  "churners_total": 2942,
+  "churn_revenue_reached": 97354.06,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.3728
+ },
+ {
+  "budget_share": 0.3,
+  "contacts": 3063,
+  "rule": "Random selection",
+  "churners_reached": 857,
+  "churners_total": 2942,
+  "churn_revenue_reached": 49140.29,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2798
+ },
+ {
+  "budget_share": 0.35,
+  "contacts": 3574,
+  "rule": "Current rule: highest monthly bill",
+  "churners_reached": 976,
+  "churners_total": 2942,
+  "churn_revenue_reached": 95524.51,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2731
+ },
+ {
+  "budget_share": 0.35,
+  "contacts": 3574,
+  "rule": "Model: highest churn risk",
+  "churners_reached": 1528,
+  "churners_total": 2942,
+  "churn_revenue_reached": 82453.81,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.4275
+ },
+ {
+  "budget_share": 0.35,
+  "contacts": 3574,
+  "rule": "Model: highest expected revenue at risk",
+  "churners_reached": 1311,
+  "churners_total": 2942,
+  "churn_revenue_reached": 106342.78,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.3668
+ },
+ {
+  "budget_share": 0.35,
+  "contacts": 3574,
+  "rule": "Random selection",
+  "churners_reached": 1006,
+  "churners_total": 2942,
+  "churn_revenue_reached": 57184.95,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2815
+ },
+ {
+  "budget_share": 0.4,
+  "contacts": 4084,
+  "rule": "Current rule: highest monthly bill",
+  "churners_reached": 1123,
+  "churners_total": 2942,
+  "churn_revenue_reached": 103790.09,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.275
+ },
+ {
+  "budget_share": 0.4,
+  "contacts": 4084,
+  "rule": "Model: highest churn risk",
+  "churners_reached": 1694,
+  "churners_total": 2942,
+  "churn_revenue_reached": 90812.31,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.4148
+ },
+ {
+  "budget_share": 0.4,
+  "contacts": 4084,
+  "rule": "Model: highest expected revenue at risk",
+  "churners_reached": 1479,
+  "churners_total": 2942,
+  "churn_revenue_reached": 115251.04,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.3621
+ },
+ {
+  "budget_share": 0.4,
+  "contacts": 4084,
+  "rule": "Random selection",
+  "churners_reached": 1131,
+  "churners_total": 2942,
+  "churn_revenue_reached": 64528.65,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2769
+ },
+ {
+  "budget_share": 0.45,
+  "contacts": 4594,
+  "rule": "Current rule: highest monthly bill",
+  "churners_reached": 1284,
+  "churners_total": 2942,
+  "churn_revenue_reached": 112251.37,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2795
+ },
+ {
+  "budget_share": 0.45,
+  "contacts": 4594,
+  "rule": "Model: highest churn risk",
+  "churners_reached": 1841,
+  "churners_total": 2942,
+  "churn_revenue_reached": 98756.4,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.4007
+ },
+ {
+  "budget_share": 0.45,
+  "contacts": 4594,
+  "rule": "Model: highest expected revenue at risk",
+  "churners_reached": 1643,
+  "churners_total": 2942,
+  "churn_revenue_reached": 122831.11,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.3576
+ },
+ {
+  "budget_share": 0.45,
+  "contacts": 4594,
+  "rule": "Random selection",
+  "churners_reached": 1280,
+  "churners_total": 2942,
+  "churn_revenue_reached": 73514.83,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2786
+ },
+ {
+  "budget_share": 0.5,
+  "contacts": 5105,
+  "rule": "Current rule: highest monthly bill",
+  "churners_reached": 1445,
+  "churners_total": 2942,
+  "churn_revenue_reached": 120285.66,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2831
+ },
+ {
+  "budget_share": 0.5,
+  "contacts": 5105,
+  "rule": "Model: highest churn risk",
+  "churners_reached": 1985,
+  "churners_total": 2942,
+  "churn_revenue_reached": 106919.32,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.3888
+ },
+ {
+  "budget_share": 0.5,
+  "contacts": 5105,
+  "rule": "Model: highest expected revenue at risk",
+  "churners_reached": 1765,
+  "churners_total": 2942,
+  "churn_revenue_reached": 128253.96,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.3457
+ },
+ {
+  "budget_share": 0.5,
+  "contacts": 5105,
+  "rule": "Random selection",
+  "churners_reached": 1437,
+  "churners_total": 2942,
+  "churn_revenue_reached": 82069.62,
+  "churn_revenue_total": 167330.54,
+  "hit_rate": 0.2815
+ }
+]
