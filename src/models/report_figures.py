@@ -18,8 +18,9 @@ from sklearn.metrics import ConfusionMatrixDisplay, precision_recall_curve, roc_
 
 FIG = Path("reports/figures")
 NAMES = {"logistic_regression": "Logistic regression", "random_forest": "Random forest", "xgboost": "XGBoost",
+         "catboost": "CatBoost",
          "champion_calibrated": "Champion (calibrated)", "baseline_majority_class": "Majority-class baseline"}
-COLORS = {"logistic_regression": "#7A7A7A", "random_forest": "#B59B00", "xgboost": "#000000",
+COLORS = {"logistic_regression": "#7A7A7A", "random_forest": "#B59B00", "xgboost": "#000000", "catboost": "#E0C200",
           "baseline_majority_class": "#C8C8C8"}
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "axes.spines.top": False,
                      "axes.spines.right": False})
@@ -34,7 +35,8 @@ def main() -> None:
 
     # Comparison table
     rows = []
-    for key in ["baseline_majority_class", "logistic_regression", "random_forest", "xgboost", "champion_calibrated"]:
+    for key in ["baseline_majority_class", "logistic_regression", "random_forest", "xgboost", "catboost",
+                "champion_calibrated"]:
         r = res["results"][key]
         t = r["test"]
         rows.append({"Model": NAMES[key], "CV ROC-AUC": r.get("cv_roc_auc"), "Val ROC-AUC": r["validation"]["roc_auc"],
@@ -45,7 +47,7 @@ def main() -> None:
 
     # ROC curves
     fig, ax = plt.subplots(figsize=(6.2, 5))
-    for key in ["logistic_regression", "random_forest", "xgboost"]:
+    for key in ["logistic_regression", "random_forest", "xgboost", "catboost"]:
         fpr, tpr, _ = roc_curve(y, te[f"score_{key}"])
         ax.plot(fpr, tpr, color=COLORS[key], lw=2,
                 label=f"{NAMES[key]} (AUC {res['results'][key]['test']['roc_auc']:.3f})")
@@ -59,7 +61,7 @@ def main() -> None:
 
     # Precision-recall curves
     fig, ax = plt.subplots(figsize=(6.2, 5))
-    for key in ["logistic_regression", "random_forest", "xgboost"]:
+    for key in ["logistic_regression", "random_forest", "xgboost", "catboost"]:
         p, r, _ = precision_recall_curve(y, te[f"score_{key}"])
         ax.plot(r, p, color=COLORS[key], lw=2,
                 label=f"{NAMES[key]} (PR-AUC {res['results'][key]['test']['pr_auc']:.3f})")
@@ -85,7 +87,7 @@ def main() -> None:
     # Calibration (reliability) plot - the classification analogue of a residual plot
     fig, ax = plt.subplots(figsize=(5.6, 4.8))
     for key, lab, col in [(res["champion"], f"{NAMES[res['champion']]} (uncalibrated)", "#B59B00"),
-                          ("champion_calibrated", "Champion (isotonic)", "#000000")]:
+                          ("champion_calibrated", "Champion (calibrated)", "#000000")]:
         fp, mp = calibration_curve(y, np.clip(te[f"score_{key}"], 0, 1), n_bins=10, strategy="quantile")
         ax.plot(mp, fp, marker="o", lw=2, color=col, label=lab)
     ax.plot([0, 1], [0, 1], ls="--", color="#BBBBBB", label="Perfect calibration")

@@ -48,7 +48,15 @@ uvicorn src.api.app:app --port 8000   # POST /predict, POST /predict/batch, GET 
 | Majority-class baseline | 0.500 | 1.00 | 0 / 0 |
 | Logistic regression | 0.648 | 1.70 | 0.444 / 0.308 |
 | Random forest | 0.664 | 1.76 | 0.464 / 0.327 |
-| **XGBoost + isotonic (champion)** | **0.671** | **1.87** | **0.473 / 0.357** |
+| XGBoost + isotonic (v0.4.0 champion) | 0.671 | 1.87 | 0.473 / 0.357 (21.7% flagged) |
+| **CatBoost + sigmoid (v0.5.0 champion)** | **0.672** | **1.87** | **0.481 / 0.338 (20.2% flagged)** |
+
+**v0.5.0 tuning revision (Module 4 feedback):** adds 11 engineered ratio features, a wider XGBoost search, a CatBoost
+candidate and sigmoid calibration so that the 20% call budget is held exactly. Test AUC barely moves, while CV,
+validation and test agree and the learning curve is flattening, which points to a data ceiling rather than
+under-tuning. Credit-rating group thresholds now pass the fairness gate on three of four attributes (area type is
+still open). See `docs/MODEL_TUNING_REVISION.md`, `python -m src.models.learning_curve` and
+`python -m src.models.tune_experiment`.
 
 The Module 1 targets were AUC 0.70 and lift 2.0, and both were missed. The fairness gate fails, most clearly on credit rating. The decision is conditional acceptance for a supervised pilot only. See `docs/MODEL_CARD.md`,
 `docs/FAIRNESS_METRICS_REPORT.md`, `docs/MODEL_VALIDATION_REPORT.md` and `notebooks/04_shap_analysis.ipynb`.

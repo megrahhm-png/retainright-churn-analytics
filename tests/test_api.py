@@ -8,7 +8,7 @@ from sklearn.calibration import CalibratedClassifierCV
 from sklearn.pipeline import Pipeline
 from xgboost import XGBClassifier
 
-from src.models.features import FEATURES, NUMERIC, preprocessor
+from src.models.features import FEATURES, NUMERIC, engineer, preprocessor
 
 CUSTOMER = {"customer_key": "abc123", "MonthsInService": 14, "CurrentEquipmentDays": 420, "MonthlyRevenue": 58.0,
             "MonthlyMinutes": 520, "TotalRecurringCharge": 45, "OverageMinutes": 30, "PercChangeMinutes": -120,
@@ -26,9 +26,9 @@ def _fake_frame(n, rng):
 def client(tmp_path, monkeypatch):
     rng = np.random.default_rng(0)
     X, y = _fake_frame(600, rng), rng.integers(0, 2, 600)
-    pipe = Pipeline([("prep", preprocessor(scale=False)),
+    pipe = Pipeline([("engineer", engineer()), ("prep", preprocessor(scale=False)),
                      ("clf", XGBClassifier(n_estimators=20, max_depth=3, n_jobs=1))]).fit(X, y)
-    cal = CalibratedClassifierCV(pipe, method="isotonic", cv="prefit")
+    cal = CalibratedClassifierCV(pipe, method="sigmoid", cv="prefit")
     cal = cal.fit(_fake_frame(300, rng), rng.integers(0, 2, 300))
     path = tmp_path / "model.joblib"
     joblib.dump({"model": cal, "features": FEATURES, "threshold": 0.5, "contact_share": 0.2, "champion": "xgboost",

@@ -36,12 +36,17 @@ class Explainer:
         self.bundle = bundle
         self.pipe = base_pipeline(bundle)
         self.prep, self.clf = self.pipe.named_steps["prep"], self.pipe.named_steps["clf"]
+        self.eng = self.pipe.named_steps.get("engineer")   # Module 5 ratio features (absent in v0.4.0)
         self.names = list(self.prep.get_feature_names_out())
         self.tree = shap.TreeExplainer(self.clf)
 
     def shap_values(self, X: pd.DataFrame) -> tuple[np.ndarray, pd.DataFrame]:
-        Z = pd.DataFrame(self.prep.transform(X[FEATURES]), columns=self.names, index=X.index)
-        return self.tree.shap_values(Z), Z
+        Xf = X[FEATURES] if self.eng is None else self.eng.transform(X[FEATURES])
+        Z = pd.DataFrame(self.prep.transform(Xf), columns=self.names, index=X.index)
+        sv = self.tree.shap_values(Z)
+        if isinstance(sv, list):                            # some explainers return one array per class
+            sv = sv[-1]
+        return np.asarray(sv), Z
 
     def reason_codes(self, X: pd.DataFrame, k: int = 3) -> list[list[dict]]:
         """Top-k features pushing each customer's risk UP, in plain language (Module 1 FR3)."""

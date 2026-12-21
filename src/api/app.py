@@ -116,7 +116,7 @@ def score(customers: list[Customer]) -> list[dict]:
     return results
 
 
-app = FastAPI(title="RetainRight Churn Scoring API", version="0.4.0",
+app = FastAPI(title="RetainRight Churn Scoring API", version="0.5.0",
               description="Calibrated 31-60 day churn risk with SHAP reason codes. Agents review every flag.")
 
 

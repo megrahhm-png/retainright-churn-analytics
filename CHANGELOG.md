@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0-module5-tuning] - 2026-12-21
+- Responded to the Module 4 feedback on test error: added 11 engineered behavioural ratio features (inside the pipeline, so the API contract is unchanged), a wider XGBoost search and a CatBoost candidate (MLflow experiment `retainright-churn-module5`, registry v3).
+- Champion is now CatBoost + sigmoid calibration. Isotonic ties had pushed the flag rate to 25.7% on validation; sigmoid holds the 20% budget exactly. Test AUC 0.672, PR-AUC 0.450, lift 1.87, precision 0.481.
+- Re-ran fairness: credit-rating group thresholds now pass on age, income and credit rating (credit DP 0.84, recall 0.84); area type is still open.
+- Added `src/models/learning_curve.py` (learning curve + threshold scan), `src/models/tune_experiment.py` (Optuna, LightGBM, ensemble, proxy ablation), `docs/MODEL_TUNING_REVISION.md` and engineered-feature tests.
+- Module 4 results are preserved in `reports/module4_snapshot/` and tag `v0.4.0-module4`.
+
 ## [0.4.0-module4] - 2026-12-16
 - Added model training (`src/models/train.py`): majority-class baseline, logistic regression (grid search), random forest and XGBoost (randomized search), 5-fold stratified CV, MLflow tracking and a model registry (`retainright-churn` v1).
 - Calibrated XGBoost champion (isotonic) serialised to `models/retainright_churn_model.joblib`. Test AUC 0.671 and lift 1.87.

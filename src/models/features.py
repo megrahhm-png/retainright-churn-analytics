@@ -8,11 +8,12 @@ Rules come from configs/params.yaml and the Module 1 Ethical AI Charter:
 """
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
 
 TARGET = "Churn"
 ID = "customer_key"
@@ -59,7 +60,37 @@ LABELS = {
     "NewCellphoneUser": "New cellphone user", "NotNewCellphoneUser": "Not a new cellphone user",
     "handset_price_unknown": "Handset price unknown", "usage_missing": "Usage data missing",
     "change_missing": "Change data missing", "any_care_call": "Any care call",
+    "minutes_per_sub": "Minutes per active line", "revenue_per_sub": "Revenue per active line",
+    "equip_to_tenure": "Handset age relative to tenure", "care_per_100_min": "Care calls per 100 min",
+    "unanswered_share": "Share of calls unanswered", "received_to_outbound": "Received-to-outbound call ratio",
+    "peak_share": "Share of calls at peak", "recurring_share": "Recurring charge share of bill",
+    "minutes_change_abs": "Change in minutes (absolute)", "handsets_per_year": "Handsets per year of tenure",
+    "handset_price_x_age": "Handset price x handset age",
 }
+
+
+ENGINEERED = ["minutes_per_sub", "revenue_per_sub", "equip_to_tenure", "care_per_100_min", "unanswered_share",
+              "received_to_outbound", "peak_share", "recurring_share", "minutes_change_abs", "handsets_per_year",
+              "handset_price_x_age"]
+
+
+def add_engineered_features(d: pd.DataFrame) -> pd.DataFrame:
+    """Module 5 ratio and interaction features built only from behavioural fields already in X."""
+    d = d.copy()
+    eps = 1.0
+    d["minutes_per_sub"] = d["MonthlyMinutes"] / (d["ActiveSubs"].clip(lower=1))
+    d["revenue_per_sub"] = d["MonthlyRevenue"] / (d["ActiveSubs"].clip(lower=1))
+    d["equip_to_tenure"] = d["CurrentEquipmentDays"] / (30.4 * d["MonthsInService"].clip(lower=1))
+    d["care_per_100_min"] = 100 * d["CustomerCareCalls"] / (d["MonthlyMinutes"] + eps)
+    d["unanswered_share"] = d["UnansweredCalls"] / (d["OutboundCalls"] + d["UnansweredCalls"] + eps)
+    d["received_to_outbound"] = d["ReceivedCalls"] / (d["OutboundCalls"] + eps)
+    d["peak_share"] = d["PeakCallsInOut"] / (d["PeakCallsInOut"] + d["OffPeakCallsInOut"] + eps)
+    d["recurring_share"] = d["TotalRecurringCharge"] / (d["MonthlyRevenue"] + eps)
+    d["minutes_change_abs"] = d["PercChangeMinutes"] * d["MonthlyMinutes"] / 100
+    d["handsets_per_year"] = d["Handsets"] / (d["MonthsInService"].clip(lower=1) / 12)
+    d["handset_price_x_age"] = d["HandsetPrice"].fillna(0) * d["CurrentEquipmentDays"]
+    d[ENGINEERED] = d[ENGINEERED].replace([np.inf, -np.inf], np.nan)
+    return d
 
 
 def label(feature: str) -> str:
@@ -74,7 +105,12 @@ def split_frame(df: pd.DataFrame, split: str) -> tuple[pd.DataFrame, pd.Series]:
     return part[FEATURES], part[TARGET].astype(int)
 
 
-def preprocessor(scale: bool) -> ColumnTransformer:
+def engineer() -> FunctionTransformer:
+    """Pipeline step that adds ENGINEERED columns, so the API input contract (FEATURES) is unchanged."""
+    return FunctionTransformer(add_engineered_features, validate=False)
+
+
+def preprocessor(scale: bool, engineered: bool = True) -> ColumnTransformer:
     """Median imputation (any field may be missing at serving time) + one-hot tenure band.
 
     Scaling is applied only for logistic regression; tree models do not need it.
@@ -83,7 +119,7 @@ def preprocessor(scale: bool) -> ColumnTransformer:
     if scale:
         num_steps.append(("scale", StandardScaler()))
     return ColumnTransformer(
-        [("num", Pipeline(num_steps), NUMERIC),
+        [("num", Pipeline(num_steps), NUMERIC + (ENGINEERED if engineered else [])),
          ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), CATEGORICAL)],
         verbose_feature_names_out=False,
     )

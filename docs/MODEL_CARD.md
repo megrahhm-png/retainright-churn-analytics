@@ -1,5 +1,7 @@
 # Model Card: RetainRight Churn Risk Model v0.4.0
 
+> **v0.5.0 revision (December 21, 2026), in response to the Module 4 feedback on test error.** The deployed model is now CatBoost (1,100 iterations, depth 6, learning rate 0.02, rsm 0.5, l2 5) with 11 engineered ratio features and sigmoid calibration (threshold 0.3850, 20.2% flagged on test). It is registered as `retainright-churn` v3 (MLflow experiment `retainright-churn-module5`, run `0d9daf4954694f089e5a3444fb70f378`). Test results: ROC-AUC 0.672, PR-AUC 0.450, lift 1.87, precision 0.481, recall 0.338, Brier 0.189. The Module 1 targets are still not met. Credit-rating group thresholds pass the fairness gate on age, income and credit rating; area type is still open. Full detail: `docs/MODEL_TUNING_REVISION.md`. The rest of this card is the v0.4.0 record submitted for Module 4.
+
 Format follows Mitchell et al. (2019). Prepared by Hassan Mwalimu Mbega for BAN6800 Module 4 on December 16, 2026.
 
 ## Model details

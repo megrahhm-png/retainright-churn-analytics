@@ -26,7 +26,7 @@ from sklearn.calibration import CalibratedClassifierCV
 from src.fairness.audit import ATTRIBUTES, audit
 from src.models.evaluate import classification_report, threshold_for_share
 from src.models.features import FEATURES, split_frame
-from src.models.train import CONTACT_SHARE, DATA, EXPERIMENT, MODEL_PATH, SEED, TRACKING_URI
+from src.models.train import CALIBRATION, CONTACT_SHARE, DATA, EXPERIMENT, MODEL_PATH, SEED, TRACKING_URI
 
 ATTR_PATH = Path("data/restricted/fairness_attributes.parquet")
 OUT = Path("reports/fairness_report.json")
@@ -91,7 +91,7 @@ def main() -> dict:
     base = bundle["model"].calibrated_classifiers_[0].estimator
     w = reweigh(pd.Series(y_tr.to_numpy()), A_tr, ATTRIBUTES)
     rw = clone(base).fit(X_tr[FEATURES], y_tr, clf__sample_weight=w)
-    rw_cal = CalibratedClassifierCV(rw, method="isotonic", cv="prefit").fit(X_va[FEATURES], y_va)
+    rw_cal = CalibratedClassifierCV(rw, method=CALIBRATION, cv="prefit").fit(X_va[FEATURES], y_va)
     thr_rw = threshold_for_share(rw_cal.predict_proba(X_va[FEATURES])[:, 1], CONTACT_SHARE)
     p1 = rw_cal.predict_proba(X_te[FEATURES])[:, 1]
     f1 = pd.Series((p1 >= thr_rw).astype(int))

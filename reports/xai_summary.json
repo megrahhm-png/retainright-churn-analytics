@@ -1,68 +1,78 @@
 {
-  "threshold": 0.3647541105747223,
-  "champion": "xgboost",
+  "threshold": 0.3849929823982226,
+  "champion": "catboost",
   "shap_top10": [
     {
       "label": "Handset age (days)",
-      "mean_abs_shap": 0.2705000042915344
+      "mean_abs_shap": 0.1698
     },
     {
       "label": "Change in minutes vs prior period",
-      "mean_abs_shap": 0.14720000326633453
+      "mean_abs_shap": 0.1115
     },
     {
-      "label": "Months in service",
-      "mean_abs_shap": 0.10450000315904617
-    },
-    {
-      "label": "Lines on account",
-      "mean_abs_shap": 0.09799999743700027
-    },
-    {
-      "label": "Recurring plan charge",
-      "mean_abs_shap": 0.09430000185966492
-    },
-    {
-      "label": "Revenue per minute",
-      "mean_abs_shap": 0.08720000088214874
+      "label": "Tenure band 11-16",
+      "mean_abs_shap": 0.0856
     },
     {
       "label": "Dropped/blocked per 100 min",
-      "mean_abs_shap": 0.06750000268220901
+      "mean_abs_shap": 0.0773
     },
     {
-      "label": "In months 11-16 (contract window)",
-      "mean_abs_shap": 0.06509999930858612
+      "label": "Lines on account",
+      "mean_abs_shap": 0.0771
     },
     {
-      "label": "Monthly minutes",
-      "mean_abs_shap": 0.05490000173449516
+      "label": "Tenure band 0-10",
+      "mean_abs_shap": 0.0662
     },
     {
-      "label": "Share of minutes in overage",
-      "mean_abs_shap": 0.05119999870657921
+      "label": "Revenue per minute",
+      "mean_abs_shap": 0.0662
+    },
+    {
+      "label": "Recurring plan charge",
+      "mean_abs_shap": 0.055
+    },
+    {
+      "label": "Months in service",
+      "mean_abs_shap": 0.049
+    },
+    {
+      "label": "Handset price x handset age",
+      "mean_abs_shap": 0.0488
     }
   ],
   "lr_top10": [
     {
       "label": "Tenure band 0-10",
-      "coefficient": -0.77,
-      "odds_ratio_per_sd": 0.463
+      "coefficient": -0.868,
+      "odds_ratio_per_sd": 0.42
     },
     {
       "label": "Tenure band 37+",
-      "coefficient": 0.451,
-      "odds_ratio_per_sd": 1.57
+      "coefficient": 0.408,
+      "odds_ratio_per_sd": 1.504
+    },
+    {
+      "label": "Minutes per active line",
+      "coefficient": -0.3,
+      "odds_ratio_per_sd": 0.741
     },
     {
       "label": "Handset age (days)",
-      "coefficient": 0.387,
-      "odds_ratio_per_sd": 1.473
+      "coefficient": 0.293,
+      "odds_ratio_per_sd": 1.34
     },
     {
-      "label": "Months in service",
-      "coefficient": -0.366,
-      "odds_ratio_per_sd": 0.694
+      "label": "Handset age relative to tenure",
+      "coefficient": 0.252,
+      "odds_ratio_per_sd": 1.287
+    },
+    {
+      "label": "Tenure band 25-36",
+      "coefficient": 0.251,
+      "odds_ratio_per_sd": 1.285
     },
     {
       "label": "Lines on account",
@@ -70,362 +80,361 @@
       "odds_ratio_per_sd": 1.219
     },
     {
-      "label": "Tenure band 25-36",
-      "coefficient": 0.187,
-      "odds_ratio_per_sd": 1.206
-    },
-    {
-      "label": "Revenue per minute",
-      "coefficient": 0.148,
-      "odds_ratio_per_sd": 1.16
-    },
-    {
       "label": "Active lines",
-      "coefficient": -0.141,
-      "odds_ratio_per_sd": 0.869
+      "coefficient": -0.174,
+      "odds_ratio_per_sd": 0.84
     },
     {
-      "label": "In months 11-16 (contract window)",
-      "coefficient": 0.133,
-      "odds_ratio_per_sd": 1.142
+      "label": "Months in service",
+      "coefficient": -0.16,
+      "odds_ratio_per_sd": 0.852
     },
     {
-      "label": "Change in revenue vs prior period",
-      "coefficient": 0.127,
-      "odds_ratio_per_sd": 1.135
+      "label": "Monthly minutes",
+      "coefficient": 0.158,
+      "odds_ratio_per_sd": 1.171
     }
   ],
-  "shap_vs_lr_rank_spearman": 0.43,
+  "shap_vs_lr_rank_spearman": 0.495,
   "local": {
     "high_risk_churner": {
-      "test_index": 5,
-      "score": 0.499,
+      "test_index": 8871,
+      "score": 0.5411,
       "actual_churn": 1,
       "flagged": true,
       "reason_codes": [
-        "Handset age (days)",
-        "Dropped/blocked per 100 min",
-        "Revenue per minute"
-      ],
-      "lime": [
-        [
-          "Revenue per minute > 0.25",
-          0.0831
-        ],
-        [
-          "Lines on account <= 1.00",
-          -0.0591
-        ],
-        [
-          "Handset age (days) > 519.00",
-          0.0575
-        ],
-        [
-          "Dropped/blocked per 100 min > 2.73",
-          0.0438
-        ],
-        [
-          "Calls to retention team <= 0.00",
-          -0.0437
-        ],
-        [
-          "CurrentEquipmentDays_was_negative <= 0.00",
-          0.0413
-        ],
-        [
-          "-6.00 < Change in minutes vs prior period <= 63.00",
-          -0.0366
-        ],
-        [
-          "TotalRecurringCharge_was_negative <= 0.00",
-          0.031
-        ]
-      ],
-      "lime_local_r2": 0.262
-    },
-    "borderline": {
-      "test_index": 33,
-      "score": 0.3648,
-      "actual_churn": 0,
-      "flagged": true,
-      "reason_codes": [
-        "Recurring plan charge",
-        "Refurbished handset",
+        "Change in minutes vs prior period",
+        "Tenure band 11-16",
         "Dropped/blocked per 100 min"
       ],
       "lime": [
         [
+          "Change in minutes vs prior period <= -83.00",
+          0.1271
+        ],
+        [
           "Calls to retention team <= 0.00",
-          -0.0541
+          -0.087
+        ],
+        [
+          "MonthlyRevenue_was_negative <= 0.00",
+          -0.075
         ],
         [
           "Dropped/blocked per 100 min > 2.73",
-          0.0425
+          0.0729
         ],
         [
-          "1.00 < Lines on account <= 2.00",
-          0.0374
+          "330.00 < Handset age (days) <= 519.00",
+          0.0704
         ],
         [
-          "-6.00 < Change in minutes vs prior period <= 63.00",
-          -0.0368
+          "CurrentEquipmentDays_was_negative <= 0.00",
+          -0.0636
         ],
         [
-          "206.00 < Handset age (days) <= 330.00",
-          -0.0368
-        ],
-        [
-          "In months 11-16 (contract window) <= 0.00",
-          -0.0288
-        ],
-        [
-          "Roaming calls <= 0.00",
-          -0.0285
-        ],
-        [
-          "Call-forwarding calls <= 0.00",
-          0.0271
-        ]
-      ],
-      "lime_local_r2": 0.124
-    },
-    "low_risk_stayer": {
-      "test_index": 34,
-      "score": 0.1161,
-      "actual_churn": 0,
-      "flagged": false,
-      "reason_codes": [
-        "Lines on account",
-        "Not a new cellphone user",
-        "Outbound calls"
-      ],
-      "lime": [
-        [
-          "Handset age (days) <= 206.00",
-          -0.0692
-        ],
-        [
-          "Lines on account > 2.00",
-          0.0545
+          "tenure_band=11-16",
+          0.056
         ],
         [
           "Revenue per minute <= 0.09",
-          -0.0472
+          -0.0484
+        ]
+      ],
+      "lime_local_r2": 0.238
+    },
+    "borderline": {
+      "test_index": 8552,
+      "score": 0.385,
+      "actual_churn": 0,
+      "flagged": true,
+      "reason_codes": [
+        "Tenure band 11-16",
+        "Change in revenue vs prior period",
+        "Refurbished handset"
+      ],
+      "lime": [
+        [
+          "Monthly revenue <= 33.62",
+          0.0932
         ],
         [
           "Calls to retention team <= 0.00",
-          -0.0463
+          -0.0871
         ],
         [
-          "Call-forwarding calls <= 0.00",
-          0.0365
+          "Called retention team <= 0.00",
+          -0.0611
         ],
         [
-          "Roaming calls <= 0.00",
-          -0.0345
+          "tenure_band=11-16",
+          0.0608
         ],
         [
-          "Recurring plan charge > 60.00",
-          -0.0287
+          "206.00 < Handset age (days) <= 330.00",
+          -0.0578
         ],
         [
-          "Refurbished handset <= 0.00",
-          -0.0258
+          "Revenue per minute <= 0.09",
+          -0.0514
+        ],
+        [
+          "Change in minutes vs prior period > 63.00",
+          -0.0514
+        ],
+        [
+          "Recurring plan charge <= 30.00",
+          -0.0347
         ]
       ],
-      "lime_local_r2": 0.172
+      "lime_local_r2": 0.178
+    },
+    "low_risk_stayer": {
+      "test_index": 7549,
+      "score": 0.1415,
+      "actual_churn": 0,
+      "flagged": false,
+      "reason_codes": [
+        "Recurring plan charge",
+        "Monthly revenue",
+        "Inbound calls"
+      ],
+      "lime": [
+        [
+          "TotalRecurringCharge_was_negative <= 0.00",
+          0.1004
+        ],
+        [
+          "Monthly revenue <= 33.62",
+          0.0952
+        ],
+        [
+          "Calls to retention team <= 0.00",
+          -0.0837
+        ],
+        [
+          "206.00 < Handset age (days) <= 330.00",
+          -0.0664
+        ],
+        [
+          "tenure_band=0-10",
+          -0.0576
+        ],
+        [
+          "-6.00 < Change in minutes vs prior period <= 63.00",
+          -0.0566
+        ],
+        [
+          "Called retention team <= 0.00",
+          -0.0545
+        ],
+        [
+          "Roaming calls > 0.20",
+          0.0434
+        ]
+      ],
+      "lime_local_r2": 0.166
     }
   },
   "reason_code_coverage": {
-    "flagged": 2219,
-    "with_3_codes": 2219,
-    "with_any_code": 2219
+    "flagged": 2067,
+    "with_3_codes": 2067,
+    "with_any_code": 2067
   },
   "most_common_reason_codes": [
     [
       "Handset age (days)",
-      1598
+      1120
     ],
     [
-      "Months in service",
-      782
+      "Tenure band 11-16",
+      815
     ],
     [
       "Change in minutes vs prior period",
-      612
-    ],
-    [
-      "Revenue per minute",
-      476
+      539
     ],
     [
       "Dropped/blocked per 100 min",
-      374
+      513
     ],
     [
-      "Recurring plan charge",
-      370
-    ],
-    [
-      "Lines on account",
-      328
+      "Revenue per minute",
+      388
     ],
     [
       "Change in revenue vs prior period",
-      321
+      246
+    ],
+    [
+      "Monthly minutes",
+      237
+    ],
+    [
+      "Lines on account",
+      234
     ]
   ],
   "counterfactuals": {
     "evaluated": 500,
-    "flip_share": 0.854,
-    "single_lever_share": 0.808,
+    "flip_share": 0.876,
+    "single_lever_share": 0.822,
     "lever_frequency": [
       [
         "handset_upgrade",
-        390
+        399
       ],
       [
         "handset_upgrade+network_fix",
-        12
+        14
       ],
       [
         "plan_rightsizing",
-        10
+        9
       ],
       [
         "handset_upgrade+plan_rightsizing",
         8
       ],
       [
-        "network_fix",
-        4
-      ],
-      [
         "handset_upgrade+network_fix+plan_rightsizing",
         3
+      ],
+      [
+        "network_fix",
+        2
+      ],
+      [
+        "network_fix+plan_rightsizing",
+        2
+      ],
+      [
+        "care_resolution",
+        1
       ]
     ],
-    "median_score_drop": 0.1761,
+    "median_score_drop": 0.2056,
     "example": {
-      "original_score": 0.3746,
-      "threshold": 0.3648,
+      "original_score": 0.7016,
+      "threshold": 0.385,
       "levers": [
-        "handset_upgrade"
+        "handset_upgrade",
+        "network_fix"
       ],
-      "new_score": 0.2786,
+      "new_score": 0.3422,
       "flips": true
     }
   },
   "sensitivity": {
-    "base_auc": 0.6714,
+    "base_auc": 0.6724,
     "noise_5pct": {
-      "auc": 0.6618,
-      "spearman_vs_base": 0.9374,
-      "flag_flip_rate": 0.0726
+      "auc": 0.6699,
+      "spearman_vs_base": 0.9787,
+      "flag_flip_rate": 0.0423
     },
     "noise_10pct": {
-      "auc": 0.6549,
-      "spearman_vs_base": 0.9015,
-      "flag_flip_rate": 0.0933
+      "auc": 0.6633,
+      "spearman_vs_base": 0.9484,
+      "flag_flip_rate": 0.0705
     },
     "usage_missing_10pct_rows": {
-      "auc": 0.6687,
-      "flag_flip_rate_affected_rows": 0.1098
+      "auc": 0.6709,
+      "flag_flip_rate_affected_rows": 0.1009
     },
     "one_at_a_time_pm10pct": [
       {
         "feature": "Handset age (days)",
-        "mean_delta_minus10": -0.0068,
-        "mean_delta_plus10": 0.0052
+        "mean_delta_minus10": -0.0092,
+        "mean_delta_plus10": 0.0112
       },
       {
         "feature": "Change in minutes vs prior period",
         "mean_delta_minus10": -0.0024,
-        "mean_delta_plus10": 0.0029
+        "mean_delta_plus10": 0.0024
       },
       {
-        "feature": "Months in service",
-        "mean_delta_minus10": -0.0008,
-        "mean_delta_plus10": -0.0034
+        "feature": "Dropped/blocked per 100 min",
+        "mean_delta_minus10": -0.0021,
+        "mean_delta_plus10": 0.002
       },
       {
         "feature": "Lines on account",
-        "mean_delta_minus10": -0.0096,
-        "mean_delta_plus10": 0.0
-      },
-      {
-        "feature": "Recurring plan charge",
-        "mean_delta_minus10": 0.0008,
-        "mean_delta_plus10": -0.0057
+        "mean_delta_minus10": -0.0001,
+        "mean_delta_plus10": 0.0004
       },
       {
         "feature": "Revenue per minute",
-        "mean_delta_minus10": -0.0023,
-        "mean_delta_plus10": 0.0019
+        "mean_delta_minus10": -0.0018,
+        "mean_delta_plus10": 0.0017
+      },
+      {
+        "feature": "Recurring plan charge",
+        "mean_delta_minus10": 0.0026,
+        "mean_delta_plus10": -0.0033
       }
     ],
     "contact_share": [
       {
         "share": 0.1,
-        "precision": 0.515,
-        "recall": 0.228
+        "precision": 0.538,
+        "recall": 0.187
       },
       {
         "share": 0.2,
-        "precision": 0.473,
-        "recall": 0.357
+        "precision": 0.484,
+        "recall": 0.336
       },
       {
         "share": 0.3,
-        "precision": 0.406,
-        "recall": 0.596
+        "precision": 0.439,
+        "recall": 0.458
       }
     ]
   },
   "proxy_check": {
     "hh_age_band": {
-      "eta_squared": 0.0011,
+      "eta_squared": 0.0007,
       "group_mean_score": {
-        "18-34": 0.287,
-        "35-49": 0.293,
-        "50-64": 0.296,
-        "65+": 0.297,
-        "Suppressed": 0.278,
+        "18-34": 0.288,
+        "35-49": 0.292,
+        "50-64": 0.294,
+        "65+": 0.299,
+        "Suppressed": 0.284,
         "Unknown": 0.286
       }
     },
     "income_band": {
-      "eta_squared": 0.0029,
+      "eta_squared": 0.002,
       "group_mean_score": {
-        "High": 0.297,
-        "Low": 0.276,
+        "High": 0.294,
+        "Low": 0.278,
         "Middle": 0.294,
-        "Suppressed": 0.308,
-        "Unknown": 0.285
+        "Suppressed": 0.313,
+        "Unknown": 0.286
       }
     },
     "CreditRating": {
-      "eta_squared": 0.012,
+      "eta_squared": 0.01,
       "group_mean_score": {
-        "1-Highest": 0.313,
-        "2-High": 0.292,
-        "3-Good": 0.292,
-        "4-Medium": 0.278,
-        "5-Low": 0.263,
-        "6-VeryLow": 0.305,
-        "7-Lowest": 0.281,
-        "Unknown": 0.413
+        "1-Highest": 0.31,
+        "2-High": 0.291,
+        "3-Good": 0.295,
+        "4-Medium": 0.277,
+        "5-Low": 0.264,
+        "6-VeryLow": 0.301,
+        "7-Lowest": 0.288,
+        "Unknown": 0.399
       }
     },
     "area_type": {
-      "eta_squared": 0.0016,
+      "eta_squared": 0.0013,
       "group_mean_score": {
-        "Other": 0.288,
-        "Rural": 0.311,
-        "Suburban": 0.291,
-        "Suppressed": 0.288,
-        "Town": 0.29,
-        "Unknown": 0.413
+        "Other": 0.29,
+        "Rural": 0.31,
+        "Suburban": 0.289,
+        "Suppressed": 0.284,
+        "Town": 0.288,
+        "Unknown": 0.399
       }
     }
   }

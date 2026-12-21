@@ -1,5 +1,7 @@
 # Model Validation Report (Module 4): summary
 
+> v0.5.0 tuning revision (December 21, 2026): champion is now CatBoost + sigmoid with test ROC-AUC 0.672, PR-AUC 0.450, lift 1.87, precision 0.481, recall 0.338 at exactly the 20% budget. See `MODEL_TUNING_REVISION.md`. The table below is the v0.4.0 record.
+
 The full report with labelled figures and tables is `docs/RetainRight_Module4_Model_Validation_Report_Mbega_Hassan.docx`.
 
 | Item | Result |
