@@ -17,6 +17,7 @@ COPY configs/ configs/
 COPY src/ src/
 COPY pipeline/ pipeline/
 COPY tests/ tests/
+COPY dashboards/streamlit/assets/ dashboards/streamlit/assets/
 COPY pyproject.toml .gitignore ./
 
 # 3. Least privilege: run as a non-root user that owns only the mounted working folders
