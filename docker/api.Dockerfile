@@ -2,6 +2,7 @@
 #   docker build -f docker/api.Dockerfile -t retainright-api .
 #   docker run -p 8000:8000 retainright-api   ->  http://localhost:8000/docs
 FROM python:3.11-slim
+LABEL org.opencontainers.image.source="https://github.com/megrahhm-png/retainright-churn-analytics"
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 COPY requirements-api.txt .
