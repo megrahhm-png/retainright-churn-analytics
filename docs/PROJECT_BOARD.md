@@ -28,4 +28,5 @@ Kanban with four planned sprints. The work finished ahead of the plan. Completio
 | RR-15 | Evidently drift monitor | 4 | Done Dec 24 |
 | RR-16 | Model card and pilot design | 4 | Done Dec 24 |
 
+GitHub board: `docs/screenshots/final/project_board_github.png`; tickets are issues 1 to 16. They were loaded into GitHub on December 24.
 Board picture: `docs/project_board.png`, drawn from this file by `scripts/draw_board.py`. Changes to tools are in `DECISION_LOG.md`.
