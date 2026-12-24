@@ -1,4 +1,4 @@
-# Render Blueprint for the public scoring API. autoDeployTrigger waits for the GitHub Actions checks to pass.
+# Render Blueprint for the public scoring API. GitHub Actions triggers each deploy after all tests pass.
 services:
   - type: web
     name: retainright-churn-api
@@ -9,4 +9,4 @@ services:
     dockerfilePath: ./docker/api.Dockerfile
     dockerContext: .
     healthCheckPath: /health
-    autoDeployTrigger: checksPass
+    autoDeployTrigger: "off"

@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.0.2] - 2026-12-24
+- Added: the scoring API is live on Render, and GitHub Actions redeploys it after every test passes on `main`.
+
 ## [1.0.1] - 2026-12-24
 - Fixed: the API image now names its source repository, so GitHub can publish it to the container registry.
 

@@ -48,6 +48,12 @@ jobs:
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
           IMAGE=ghcr.io/${{ github.repository_owner }}/retainright-api
           docker build -f docker/api.Dockerfile -t $IMAGE:${{ github.sha }} -t $IMAGE:latest .
-          docker push --all-tags $IMAGE
-      # Render redeploys the API by itself once these checks pass (render.yaml, autoDeployTrigger: checksPass).
-      # Streamlit Community Cloud redeploys both dashboards from main.
+          # The registry sometimes drops a connection, so try up to three times
+          for i in 1 2 3; do docker push --all-tags $IMAGE && exit 0; sleep 15; done; exit 1
+      - name: Redeploy the public API on Render
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          test -n "$HOOK" || { echo "RENDER_DEPLOY_HOOK is not set"; exit 1; }
+          curl -fsS -X POST "$HOOK" > /dev/null
+      # Streamlit Community Cloud redeploys both dashboards from main. live-check.yml tests all three services daily.
