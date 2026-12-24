@@ -1,0 +1,23 @@
+{
+  "fields": [
+    "MadeCallToRetentionTeam",
+    "RetentionCalls",
+    "RetentionOffersAccepted"
+  ],
+  "share_of_customers_with_retention_contact": 0.0347,
+  "with_fields": {
+    "roc_auc": 0.6724,
+    "top_decile_lift": 1.8661,
+    "precision": 0.4814,
+    "recall": 0.3382,
+    "validation_auc": 0.6791
+  },
+  "without_fields": {
+    "roc_auc": 0.6705,
+    "top_decile_lift": 1.8525,
+    "precision": 0.4775,
+    "recall": 0.3317,
+    "validation_auc": 0.6755
+  },
+  "auc_change": -0.0019
+}

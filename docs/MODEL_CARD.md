@@ -1,58 +1,65 @@
-# Model Card: RetainRight Churn Risk Model v0.4.0
+# Model Card: RetainRight Churn Risk Model v0.5.0
 
-> **v0.5.0 revision (December 21, 2026), in response to the Module 4 feedback on test error.** The deployed model is now CatBoost (1,100 iterations, depth 6, learning rate 0.02, rsm 0.5, l2 5) with 11 engineered ratio features and sigmoid calibration (threshold 0.3850, 20.2% flagged on test). It is registered as `retainright-churn` v3 (MLflow experiment `retainright-churn-module5`, run `0d9daf4954694f089e5a3444fb70f378`). Test results: ROC-AUC 0.672, PR-AUC 0.450, lift 1.87, precision 0.481, recall 0.338, Brier 0.189. The Module 1 targets are still not met. Credit-rating group thresholds pass the fairness gate on age, income and credit rating; area type is still open. Full detail: `docs/MODEL_TUNING_REVISION.md`. The rest of this card is the v0.4.0 record submitted for Module 4.
+Format follows Mitchell et al. (2019), https://doi.org/10.1145/3287560.3287596. Prepared by Hassan Mwalimu Mbega for
+BAN6800, December 24, 2026. The v0.4.0 card (XGBoost, Module 4) is kept in tag `v0.4.0-module4`.
 
-Format follows Mitchell et al. (2019). Prepared by Hassan Mwalimu Mbega for BAN6800 Module 4 on December 16, 2026.
+**Release status: shadow period only.** Not approved for contacting customers.
 
 ## Model details
 | Item | Value |
 |---|---|
-| Model | XGBoost gradient-boosted trees (Chen & Guestrin, 2016) with isotonic calibration (`CalibratedClassifierCV`, prefit on validation) |
-| Version | 0.4.0. Registered in MLflow as `retainright-churn` v1, run `7f80f4fb00f54eff84564623cc0339fc` |
-| Artifact | `models/retainright_churn_model.joblib`. The bundle holds the model, the feature list, the threshold and the MLflow run ID |
-| Hyperparameters | 600 trees, max_depth 6, learning_rate 0.02, subsample 0.85, colsample_bytree 0.8, min_child_weight 10, reg_lambda 10, scale_pos_weight = neg/pos. Found by RandomizedSearchCV (15 draws × 5-fold stratified CV, ROC-AUC) |
-| Inputs | 51 behavioural and account features: 50 numeric plus the tenure band. Derived drivers are recomputed by `derive_drivers` |
-| Output | Calibrated probability of churn within 31–60 days of the observation date. The customer is flagged if the score ≥ 0.3648, which marks the top 20% of validation scores |
-| Owner | RetainRight analytics team. Risk owner: Head of Customer Retention |
+| Model | CatBoost classifier with sigmoid calibration |
+| Settings | 1,100 iterations, depth 6, learning rate 0.02, rsm 0.5, l2 5 |
+| Registry | MLflow `retainright-churn` version 3, run `0d9daf4954694f089e5a3444fb70f378` |
+| Artifact | `models/retainright_churn_model.joblib` (model, feature list, threshold, run ID) |
+| Inputs | 51 behavioural and account fields; 11 ratios are calculated inside the pipeline |
+| Output | Chance of leaving within 31 to 60 days. Flag if the score is at least 0.385, about the top 20% |
+| Owner | Analytics Lead. Risk owner: Head of Customer Retention |
 
 ## Intended use
-- **Primary use:** rank active postpaid subscribers each month so the retention team can call the 20% at highest risk, with top-3 reason codes and a suggested lever (handset upgrade, network fix, plan right-sizing, care resolution).
-- **Users:** retention agents and analysts. An agent reviews every flag (ER5, automation bias).
-- **Out of scope:** pricing, credit, collections or any adverse action; scoring prepaid or business accounts; any use without human review; any use that feeds protected attributes into the model.
+- **For:** ranking active postpaid customers each month so retention agents know who to help first, and why.
+- **Not for:** pricing, credit, collections or any adverse action; prepaid or business accounts; use without a person deciding.
 
-## Training and evaluation data
-Cell2Cell telecom churn data (jpacse, 2018; Neslin et al., 2006): 51,047 labelled subscriber accounts, cleaned and anonymised by the Module 3 pipeline. The split is stratified 60/20/20: train 30,627, validation 10,210 and test 10,210. The churn rate is 28.8%, which is deliberately oversampled compared with a real monthly rate of about 2% (R-01). The test split was scored once only.
+## Data
+Cell2Cell (jpacse, 2018): 51,047 labelled customers, split 60/20/20 with the same 28.8% churn rate. Early 2000s U.S. data.
+The churn rate was raised by sampling; a real carrier loses about 2% a month. The API also returns
+`churn_probability_monthly`, rescaled to 2%.
 
-Excluded from the model: CustomerID; the four metro-level fields (an ER1 proxy for location); OptOutMailings (contact consent only); and the protected attributes (age, income, credit rating, area type), which sit in the restricted zone.
+Excluded: customer ID, metro-level fields, mail opt-out and all protected attributes.
 
 ## Performance (test split, n = 10,210)
-| Metric | Champion | Logistic regression | Target (Module 1) | Status |
+| Metric | v0.5.0 | Logistic regression | Module 1 target | Status |
 |---|---|---|---|---|
-| ROC-AUC | 0.671 | 0.648 | ≥ 0.70 | Not met |
-| Top-decile lift | 1.87 | 1.70 | ≥ 2.0 | Not met |
-| Beats LR baseline | +0.023 AUC | n/a | Must beat | Met |
-| Precision / recall at top 20% | 0.473 / 0.357 | 0.444 / 0.308 | n/a | n/a |
-| Brier score | 0.189 | 0.234 | Lower is better | Calibration improved |
+| ROC-AUC | 0.672 | 0.649 | at least 0.70 | Not met |
+| Top-decile lift | 1.87 | 1.73 | at least 2.0 | Not met |
+| Precision / recall | 0.481 / 0.338 | | | |
+| Brier score | 0.189 | | lower is better | |
+| Accuracy | 0.704 | | 0.712 by always saying "stays" | Shows why accuracy is not used |
 
-## Fairness (Module 2 gate: selection-rate ratio ≥ 0.80 and recall ratio ≥ 0.80)
-| Attribute | DP ratio | Disparate impact vs largest group | Recall ratio | EO difference | Gate |
+## Fairness (test split)
+| Attribute | Selection ratio | Recall ratio | Disparate impact (lowest) | Equalized odds difference | Gate (0.80) |
 |---|---|---|---|---|---|
-| Age band | 0.90 | 0.98 | 0.78 | 0.085 | Fail (recall) |
-| Income band | 0.80 | 0.80 | 0.88 | 0.044 | Fail (DP 0.798) |
-| Credit rating | 0.64 | 0.79 | 0.69 | 0.134 | Fail |
-| Area type | 0.72 | 0.995 | 0.79 | 0.094 | Fail (rural customers are over-selected) |
+| Age band | 0.87 | 0.79 | 0.94 | 0.076 | Fail |
+| Income band | 0.87 | 0.92 | 0.87 | 0.028 | Pass |
+| Credit rating | 0.69 | 0.798 | 0.82 | 0.076 | Fail |
+| Area type | 0.72 | 0.73 | 0.94 | 0.116 | Fail |
 
-Mitigation was tested with reweighing, Fairlearn ThresholdOptimizer and group thresholds within the budget. None passes all four attributes at the 20% call budget. Details are in `docs/FAIRNESS_METRICS_REPORT.md`.
+On 20,000 further customers the selection ratios are age 0.84, income 0.91, credit rating **0.64** and area type 0.79.
+Credit-group cut-offs would pass three of four, but they use a protected attribute and are switched off.
 
 ## Explainability
-SHAP TreeExplainer provides the global and local explanations, and LIME is a secondary check. 100% of flagged test customers (2,219 of 2,219) receive 3 reason codes. The top global drivers are handset age, the change in minutes, months in service, lines on account and the recurring charge. In the counterfactual test, a single lever moves 80.8% of flagged customers below the threshold, and the handset upgrade is the dominant lever.
+SHAP gives three reasons for every flag (2,067 of 2,067). LIME is a second opinion and is less reliable here (local R² 0.17
+to 0.24). Top drivers: handset age, change in minutes, months 11 to 16, dropped or blocked calls, number of lines.
+SHAP shows what the model uses, not what causes churn.
 
-## Limitations and risks (Module 1 Risk Register)
-- Discrimination is modest (AUC 0.67). Many churners are missed (recall 0.36 at a 20% budget).
-- Probabilities are calibrated to the 28.8% sample rate. They must be rescaled to the live base rate before being shown as probabilities (A-02, R-01).
-- The data dates from the late 1990s (concept drift, ER7). Revalidate on current RetainRight data before go-live.
-- Fairness: credit-rating disparities are real (the bootstrap 95% CI for the DP ratio is 0.50–0.71). Small groups make the other gaps uncertain.
-- Proxy risk (ER1): protected attributes explain at most 1.2% of the score variance (η²), with credit rating the highest.
+## Limitations
+1. Both accuracy targets were missed. About 66% of leavers are not flagged and 52% of flagged customers would have stayed.
+2. The data is over 20 years old. Performance on today's customers is unknown.
+3. At a 2% churn rate the campaign's estimated value is small and depends on assumed offer acceptance.
+4. The fairness gate fails on three of four attributes.
+5. `AdjustmentsToCreditRating` is close to a protected attribute. It will be removed at the next retrain.
+6. Retention-call fields may be recorded near the churn decision. Removing them lowers AUC by only 0.002.
 
-## Recommendation
-**Conditional acceptance, limited to a supervised pilot (Module 5).** The model is not approved for automated or full-scale use until the AUC and lift targets and the fairness gate are met on current data. Required controls: human review of every flag; group-threshold post-processing for credit rating applied in the governed decision layer, subject to legal review (ER6); monthly fairness and drift monitoring (PSI > 0.2 triggers a retrain); and quarterly retraining.
+## Evidence
+`reports/model_results.json`, `reports/fairness_report.json`, `reports/xai_summary.json`, `reports/leakage_check.json`,
+`reports/credit_adjacent_check.json`, `docs/MODEL_TUNING_REVISION.md`, `docs/MONITORING_PLAN.md`.

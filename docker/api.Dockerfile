@@ -11,7 +11,8 @@ COPY configs/ configs/
 COPY models/retainright_churn_model.joblib models/
 RUN useradd --create-home scorer && mkdir -p logs && chown scorer logs
 USER scorer
-ENV RR_AUDIT_LOG=logs/privacy_audit.jsonl RR_ACTOR=scoring_api
+ENV RR_AUDIT_LOG=logs/privacy_audit.jsonl RR_EXPLANATION_DB=logs/explanation_store.db RR_ACTOR=scoring_api PORT=8000
 EXPOSE 8000
-HEALTHCHECK CMD python -c "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"
-CMD ["uvicorn", "src.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+HEALTHCHECK CMD python -c "import urllib.request;urllib.request.urlopen('http://localhost:${PORT}/health')"
+# One worker: the model and SHAP explainer need about 400 MB, and the host may set its own PORT
+CMD ["sh", "-c", "exec uvicorn src.api.app:app --host 0.0.0.0 --port ${PORT}"]

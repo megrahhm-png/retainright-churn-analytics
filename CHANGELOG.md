@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.0.0-final] - 2026-12-24
+The model is unchanged (v0.5.0). This release joins the module deliverables and adds what was missing.
+- Added the offer optimizer, base-rate rescaling, leakage check and credit-adjacent input check.
+- Added monitoring (Evidently, PSI, Fairlearn), its dashboard and champion-challenger retraining.
+- Added the explanation store, `/override`, `/explanations/{id}` and `/audit/verify`; API 1.0.0.
+- Added an Explainability page (SHAP and LIME), Docker Compose, CI/CD with a container test, a daily live check and `render.yaml`.
+- Added the ethics, compliance, monitoring, incident and decommissioning documents, a decision log and a traceability matrix.
+- Changed: credit-group cut-offs are switched off because they conflict with the Charter; the next step is a shadow period, not a pilot.
+- Fixed: model card and fairness report described v0.4.0; the risk register was empty; `params.yaml` and `dvc.yaml` were out of date.
+
 ## [0.6.0-module5] - 2026-12-21
 - Added the Streamlit dashboard `dashboards/streamlit/app.py` (7 pages) that scores through the Module 4 FastAPI app,
   with an Ethical compliance page showing fairness metrics for four groupings and five mitigation options.

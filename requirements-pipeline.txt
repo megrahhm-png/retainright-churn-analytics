@@ -19,3 +19,5 @@ joblib==1.6.0
 # Module 5: dashboard page tests
 streamlit==1.68.0
 plotly==7.2.0
+# Final project: offer optimizer
+pulp==3.3.2

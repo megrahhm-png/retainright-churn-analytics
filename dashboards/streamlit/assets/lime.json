@@ -1,0 +1,113 @@
+{
+ "Customer A": {
+  "lime": [
+   [
+    "Change in minutes vs prior period <= -83.00",
+    0.1271
+   ],
+   [
+    "Calls to retention team <= 0.00",
+    -0.087
+   ],
+   [
+    "MonthlyRevenue_was_negative <= 0.00",
+    -0.075
+   ],
+   [
+    "Dropped/blocked per 100 min > 2.73",
+    0.0729
+   ],
+   [
+    "330.00 < Handset age (days) <= 519.00",
+    0.0704
+   ],
+   [
+    "CurrentEquipmentDays_was_negative <= 0.00",
+    -0.0636
+   ],
+   [
+    "tenure_band=11-16",
+    0.056
+   ],
+   [
+    "Revenue per minute <= 0.09",
+    -0.0484
+   ]
+  ],
+  "local_r2": 0.238
+ },
+ "Customer B": {
+  "lime": [
+   [
+    "Monthly revenue <= 33.62",
+    0.0932
+   ],
+   [
+    "Calls to retention team <= 0.00",
+    -0.0871
+   ],
+   [
+    "Called retention team <= 0.00",
+    -0.0611
+   ],
+   [
+    "tenure_band=11-16",
+    0.0608
+   ],
+   [
+    "206.00 < Handset age (days) <= 330.00",
+    -0.0578
+   ],
+   [
+    "Revenue per minute <= 0.09",
+    -0.0514
+   ],
+   [
+    "Change in minutes vs prior period > 63.00",
+    -0.0514
+   ],
+   [
+    "Recurring plan charge <= 30.00",
+    -0.0347
+   ]
+  ],
+  "local_r2": 0.178
+ },
+ "Customer C": {
+  "lime": [
+   [
+    "TotalRecurringCharge_was_negative <= 0.00",
+    0.1004
+   ],
+   [
+    "Monthly revenue <= 33.62",
+    0.0952
+   ],
+   [
+    "Calls to retention team <= 0.00",
+    -0.0837
+   ],
+   [
+    "206.00 < Handset age (days) <= 330.00",
+    -0.0664
+   ],
+   [
+    "tenure_band=0-10",
+    -0.0576
+   ],
+   [
+    "-6.00 < Change in minutes vs prior period <= 63.00",
+    -0.0566
+   ],
+   [
+    "Called retention team <= 0.00",
+    -0.0545
+   ],
+   [
+    "Roaming calls > 0.20",
+    0.0434
+   ]
+  ],
+  "local_r2": 0.166
+ }
+}

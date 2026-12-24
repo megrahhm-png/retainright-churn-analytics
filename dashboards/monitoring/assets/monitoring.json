@@ -1,0 +1,907 @@
+{
+ "generated_utc": "2026-12-24T06:09:24+00:00",
+ "model_version": "0.5.0",
+ "threshold": 0.385,
+ "reference": {
+  "rows": 10210,
+  "roc_auc": 0.6791,
+  "flag_rate": 0.2
+ },
+ "rules": {
+  "psi_alert": 0.2,
+  "fairness_min": 0.8,
+  "auc_drop": 0.03,
+  "flag_range": [
+   0.15,
+   0.25
+  ]
+ },
+ "batches": [
+  {
+   "batch": "H1",
+   "source": "holdout, no labels",
+   "simulated": false,
+   "customers": 5000,
+   "flag_rate": 0.207,
+   "mean_score": 0.2944,
+   "missing_share": 0.0,
+   "score_psi": 0.0046,
+   "feature_psi": {
+    "Handset age (days)": 0.0029,
+    "Change in minutes vs prior period": 0.0022,
+    "Months in service": 0.0012,
+    "Dropped/blocked per 100 min": 0.0012,
+    "Lines on account": 0.0001,
+    "Revenue per minute": 0.0033,
+    "Recurring plan charge": 0.0043,
+    "Monthly minutes": 0.0041,
+    "Monthly revenue": 0.0012,
+    "Share of minutes in overage": 0.0014
+   },
+   "fairness": {
+    "hh_age_band": {
+     "selection_ratio": 0.6566,
+     "selection_by_group": {
+      "18-34": 0.2019,
+      "35-49": 0.2153,
+      "50-64": 0.1863,
+      "65+": 0.2838,
+      "Unknown": 0.2075
+     },
+     "group_sizes": {
+      "Unknown": 1436,
+      "35-49": 1370,
+      "18-34": 1065,
+      "50-64": 966,
+      "65+": 148
+     }
+    },
+    "income_band": {
+     "selection_ratio": 0.8439,
+     "selection_by_group": {
+      "High": 0.2003,
+      "Low": 0.1847,
+      "Middle": 0.2189,
+      "Unknown": 0.2082
+     },
+     "group_sizes": {
+      "Middle": 1745,
+      "High": 1343,
+      "Unknown": 1249,
+      "Low": 655
+     }
+    },
+    "CreditRating": {
+     "selection_ratio": 0.7147,
+     "selection_by_group": {
+      "1-Highest": 0.2143,
+      "2-High": 0.2124,
+      "3-Good": 0.2301,
+      "4-Medium": 0.1964,
+      "5-Low": 0.1654,
+      "6-VeryLow": 0.2314,
+      "7-Lowest": 0.1797
+     },
+     "group_sizes": {
+      "2-High": 1841,
+      "3-Good": 843,
+      "1-Highest": 826,
+      "5-Low": 653,
+      "4-Medium": 499,
+      "7-Lowest": 217,
+      "6-VeryLow": 121
+     }
+    },
+    "area_type": {
+     "selection_ratio": 0.7619,
+     "selection_by_group": {
+      "Other": 0.2039,
+      "Rural": 0.265,
+      "Suburban": 0.2057,
+      "Town": 0.2019
+     },
+     "group_sizes": {
+      "Other": 2413,
+      "Suburban": 1604,
+      "Town": 748,
+      "Rural": 234
+     }
+    }
+   },
+   "alerts": [
+    {
+     "type": "fairness",
+     "level": "warning",
+     "detail": "hh_age_band selection ratio 0.66"
+    },
+    {
+     "type": "fairness",
+     "level": "warning",
+     "detail": "CreditRating selection ratio 0.71"
+    },
+    {
+     "type": "fairness",
+     "level": "warning",
+     "detail": "area_type selection ratio 0.76"
+    }
+   ]
+  },
+  {
+   "batch": "H2",
+   "source": "holdout, no labels",
+   "simulated": false,
+   "customers": 5000,
+   "flag_rate": 0.1926,
+   "mean_score": 0.2885,
+   "missing_share": 0.0,
+   "score_psi": 0.0075,
+   "feature_psi": {
+    "Handset age (days)": 0.0034,
+    "Change in minutes vs prior period": 0.0016,
+    "Months in service": 0.001,
+    "Dropped/blocked per 100 min": 0.0014,
+    "Lines on account": 0.0,
+    "Revenue per minute": 0.0015,
+    "Recurring plan charge": 0.0014,
+    "Monthly minutes": 0.0028,
+    "Monthly revenue": 0.0021,
+    "Share of minutes in overage": 0.0016
+   },
+   "fairness": {
+    "hh_age_band": {
+     "selection_ratio": 0.8727,
+     "selection_by_group": {
+      "18-34": 0.1761,
+      "35-49": 0.1959,
+      "50-64": 0.2018,
+      "65+": 0.1976,
+      "Unknown": 0.193
+     },
+     "group_sizes": {
+      "Unknown": 1466,
+      "35-49": 1317,
+      "50-64": 1026,
+      "18-34": 1011,
+      "65+": 167
+     }
+    },
+    "income_band": {
+     "selection_ratio": 0.958,
+     "selection_by_group": {
+      "High": 0.1872,
+      "Low": 0.1934,
+      "Middle": 0.1954,
+      "Unknown": 0.1938
+     },
+     "group_sizes": {
+      "Middle": 1735,
+      "High": 1405,
+      "Unknown": 1249,
+      "Low": 605
+     }
+    },
+    "CreditRating": {
+     "selection_ratio": 0.5868,
+     "selection_by_group": {
+      "1-Highest": 0.2341,
+      "2-High": 0.1935,
+      "3-Good": 0.204,
+      "4-Medium": 0.1676,
+      "5-Low": 0.1374,
+      "6-VeryLow": 0.1885,
+      "7-Lowest": 0.2211
+     },
+     "group_sizes": {
+      "2-High": 1829,
+      "1-Highest": 833,
+      "3-Good": 809,
+      "5-Low": 677,
+      "4-Medium": 531,
+      "7-Lowest": 199,
+      "6-VeryLow": 122
+     }
+    },
+    "area_type": {
+     "selection_ratio": 0.6457,
+     "selection_by_group": {
+      "Other": 0.187,
+      "Rural": 0.2831,
+      "Suburban": 0.1828,
+      "Town": 0.2047
+     },
+     "group_sizes": {
+      "Other": 2444,
+      "Suburban": 1570,
+      "Town": 767,
+      "Rural": 219
+     }
+    }
+   },
+   "alerts": [
+    {
+     "type": "fairness",
+     "level": "escalate",
+     "detail": "CreditRating selection ratio 0.59 (second batch in a row)"
+    },
+    {
+     "type": "fairness",
+     "level": "escalate",
+     "detail": "area_type selection ratio 0.65 (second batch in a row)"
+    }
+   ]
+  },
+  {
+   "batch": "H3",
+   "source": "holdout, no labels",
+   "simulated": false,
+   "customers": 5000,
+   "flag_rate": 0.1986,
+   "mean_score": 0.2866,
+   "missing_share": 0.0,
+   "score_psi": 0.0018,
+   "feature_psi": {
+    "Handset age (days)": 0.0011,
+    "Change in minutes vs prior period": 0.0017,
+    "Months in service": 0.0028,
+    "Dropped/blocked per 100 min": 0.0016,
+    "Lines on account": 0.0004,
+    "Revenue per minute": 0.0039,
+    "Recurring plan charge": 0.0042,
+    "Monthly minutes": 0.0067,
+    "Monthly revenue": 0.0013,
+    "Share of minutes in overage": 0.0005
+   },
+   "fairness": {
+    "hh_age_band": {
+     "selection_ratio": 0.8751,
+     "selection_by_group": {
+      "18-34": 0.2019,
+      "35-49": 0.1985,
+      "50-64": 0.1893,
+      "65+": 0.2164,
+      "Unknown": 0.2018
+     },
+     "group_sizes": {
+      "35-49": 1426,
+      "Unknown": 1407,
+      "50-64": 1014,
+      "18-34": 966,
+      "65+": 171
+     }
+    },
+    "income_band": {
+     "selection_ratio": 0.9377,
+     "selection_by_group": {
+      "High": 0.195,
+      "Low": 0.1942,
+      "Middle": 0.1968,
+      "Unknown": 0.2071
+     },
+     "group_sizes": {
+      "Middle": 1763,
+      "High": 1431,
+      "Unknown": 1178,
+      "Low": 623
+     }
+    },
+    "CreditRating": {
+     "selection_ratio": 0.6384,
+     "selection_by_group": {
+      "1-Highest": 0.2321,
+      "2-High": 0.196,
+      "3-Good": 0.2307,
+      "4-Medium": 0.1801,
+      "5-Low": 0.1504,
+      "6-VeryLow": 0.1481,
+      "7-Lowest": 0.178
+     },
+     "group_sizes": {
+      "2-High": 1847,
+      "1-Highest": 836,
+      "3-Good": 828,
+      "5-Low": 645,
+      "4-Medium": 544,
+      "7-Lowest": 191,
+      "6-VeryLow": 108
+     }
+    },
+    "area_type": {
+     "selection_ratio": 0.8512,
+     "selection_by_group": {
+      "Other": 0.2058,
+      "Rural": 0.2069,
+      "Suburban": 0.1802,
+      "Town": 0.2117
+     },
+     "group_sizes": {
+      "Other": 2386,
+      "Suburban": 1620,
+      "Town": 732,
+      "Rural": 261
+     }
+    }
+   },
+   "alerts": [
+    {
+     "type": "fairness",
+     "level": "escalate",
+     "detail": "CreditRating selection ratio 0.64 (second batch in a row)"
+    }
+   ]
+  },
+  {
+   "batch": "H4",
+   "source": "holdout, no labels",
+   "simulated": false,
+   "customers": 5000,
+   "flag_rate": 0.2078,
+   "mean_score": 0.2893,
+   "missing_share": 0.0,
+   "score_psi": 0.0021,
+   "feature_psi": {
+    "Handset age (days)": 0.0012,
+    "Change in minutes vs prior period": 0.0026,
+    "Months in service": 0.0017,
+    "Dropped/blocked per 100 min": 0.0016,
+    "Lines on account": 0.0,
+    "Revenue per minute": 0.0041,
+    "Recurring plan charge": 0.0019,
+    "Monthly minutes": 0.0032,
+    "Monthly revenue": 0.0031,
+    "Share of minutes in overage": 0.0032
+   },
+   "fairness": {
+    "hh_age_band": {
+     "selection_ratio": 0.8656,
+     "selection_by_group": {
+      "18-34": 0.2099,
+      "35-49": 0.2144,
+      "50-64": 0.1982,
+      "65+": 0.2289,
+      "Unknown": 0.2024
+     },
+     "group_sizes": {
+      "35-49": 1441,
+      "Unknown": 1413,
+      "18-34": 986,
+      "50-64": 974,
+      "65+": 166
+     }
+    },
+    "income_band": {
+     "selection_ratio": 0.8536,
+     "selection_by_group": {
+      "High": 0.209,
+      "Low": 0.1867,
+      "Middle": 0.2187,
+      "Unknown": 0.2005
+     },
+     "group_sizes": {
+      "Middle": 1756,
+      "High": 1407,
+      "Unknown": 1227,
+      "Low": 600
+     }
+    },
+    "CreditRating": {
+     "selection_ratio": 0.5749,
+     "selection_by_group": {
+      "1-Highest": 0.2394,
+      "2-High": 0.219,
+      "3-Good": 0.2078,
+      "4-Medium": 0.2025,
+      "5-Low": 0.1376,
+      "6-VeryLow": 0.2264,
+      "7-Lowest": 0.1972
+     },
+     "group_sizes": {
+      "2-High": 1840,
+      "1-Highest": 894,
+      "3-Good": 799,
+      "5-Low": 654,
+      "4-Medium": 489,
+      "7-Lowest": 218,
+      "6-VeryLow": 106
+     }
+    },
+    "area_type": {
+     "selection_ratio": 0.8239,
+     "selection_by_group": {
+      "Other": 0.2057,
+      "Rural": 0.24,
+      "Suburban": 0.2104,
+      "Town": 0.1977
+     },
+     "group_sizes": {
+      "Other": 2397,
+      "Suburban": 1640,
+      "Town": 708,
+      "Rural": 250
+     }
+    }
+   },
+   "alerts": [
+    {
+     "type": "fairness",
+     "level": "escalate",
+     "detail": "CreditRating selection ratio 0.57 (second batch in a row)"
+    }
+   ]
+  },
+  {
+   "batch": "T1",
+   "source": "test split, labelled",
+   "simulated": false,
+   "customers": 5105,
+   "flag_rate": 0.202,
+   "mean_score": 0.2899,
+   "missing_share": 0.0,
+   "score_psi": 0.0021,
+   "feature_psi": {
+    "Handset age (days)": 0.0034,
+    "Change in minutes vs prior period": 0.0008,
+    "Months in service": 0.002,
+    "Dropped/blocked per 100 min": 0.0034,
+    "Lines on account": 0.0008,
+    "Revenue per minute": 0.0019,
+    "Recurring plan charge": 0.0015,
+    "Monthly minutes": 0.0028,
+    "Monthly revenue": 0.0005,
+    "Share of minutes in overage": 0.001
+   },
+   "fairness": {
+    "hh_age_band": {
+     "selection_ratio": 0.7657,
+     "selection_by_group": {
+      "18-34": 0.1961,
+      "35-49": 0.2091,
+      "50-64": 0.21,
+      "65+": 0.2458,
+      "Unknown": 0.1882
+     },
+     "group_sizes": {
+      "Unknown": 1477,
+      "35-49": 1382,
+      "18-34": 1030,
+      "50-64": 1024,
+      "65+": 179
+     },
+     "recall_ratio": 0.7474
+    },
+    "income_band": {
+     "selection_ratio": 0.8437,
+     "selection_by_group": {
+      "High": 0.1975,
+      "Low": 0.1984,
+      "Middle": 0.2193,
+      "Unknown": 0.185
+     },
+     "group_sizes": {
+      "Middle": 1742,
+      "High": 1458,
+      "Unknown": 1281,
+      "Low": 615
+     },
+     "recall_ratio": 0.8551
+    },
+    "CreditRating": {
+     "selection_ratio": 0.5699,
+     "selection_by_group": {
+      "1-Highest": 0.2503,
+      "2-High": 0.2064,
+      "3-Good": 0.2115,
+      "4-Medium": 0.1663,
+      "5-Low": 0.1426,
+      "6-VeryLow": 0.2283,
+      "7-Lowest": 0.1667
+     },
+     "group_sizes": {
+      "2-High": 1885,
+      "1-Highest": 895,
+      "3-Good": 851,
+      "5-Low": 631,
+      "4-Medium": 511,
+      "7-Lowest": 204,
+      "6-VeryLow": 127
+     },
+     "recall_ratio": 0.7507
+    },
+    "area_type": {
+     "selection_ratio": 0.7667,
+     "selection_by_group": {
+      "Other": 0.2037,
+      "Rural": 0.2528,
+      "Suburban": 0.1938,
+      "Town": 0.1969
+     },
+     "group_sizes": {
+      "Other": 2386,
+      "Suburban": 1682,
+      "Town": 767,
+      "Rural": 269
+     },
+     "recall_ratio": 0.7396
+    }
+   },
+   "performance": {
+    "roc_auc": 0.6668,
+    "precision": 0.4685,
+    "recall": 0.335
+   },
+   "alerts": [
+    {
+     "type": "fairness",
+     "level": "warning",
+     "detail": "hh_age_band selection ratio 0.77"
+    },
+    {
+     "type": "fairness",
+     "level": "warning",
+     "detail": "hh_age_band recall ratio 0.75"
+    },
+    {
+     "type": "fairness",
+     "level": "escalate",
+     "detail": "CreditRating selection ratio 0.57 (second batch in a row)"
+    },
+    {
+     "type": "fairness",
+     "level": "warning",
+     "detail": "CreditRating recall ratio 0.75"
+    },
+    {
+     "type": "fairness",
+     "level": "warning",
+     "detail": "area_type selection ratio 0.77"
+    },
+    {
+     "type": "fairness",
+     "level": "warning",
+     "detail": "area_type recall ratio 0.74"
+    }
+   ]
+  },
+  {
+   "batch": "T2",
+   "source": "test split, labelled",
+   "simulated": false,
+   "customers": 5105,
+   "flag_rate": 0.2029,
+   "mean_score": 0.2904,
+   "missing_share": 0.0,
+   "score_psi": 0.0018,
+   "feature_psi": {
+    "Handset age (days)": 0.0031,
+    "Change in minutes vs prior period": 0.0014,
+    "Months in service": 0.0056,
+    "Dropped/blocked per 100 min": 0.0008,
+    "Lines on account": 0.0,
+    "Revenue per minute": 0.0027,
+    "Recurring plan charge": 0.0033,
+    "Monthly minutes": 0.0024,
+    "Monthly revenue": 0.0033,
+    "Share of minutes in overage": 0.002
+   },
+   "fairness": {
+    "hh_age_band": {
+     "selection_ratio": 0.8554,
+     "selection_by_group": {
+      "18-34": 0.1864,
+      "35-49": 0.1975,
+      "50-64": 0.2076,
+      "65+": 0.1923,
+      "Unknown": 0.2179
+     },
+     "group_sizes": {
+      "Unknown": 1450,
+      "35-49": 1438,
+      "18-34": 1046,
+      "50-64": 997,
+      "65+": 156
+     },
+     "recall_ratio": 0.5879
+    },
+    "income_band": {
+     "selection_ratio": 0.7634,
+     "selection_by_group": {
+      "High": 0.2076,
+      "Low": 0.1674,
+      "Middle": 0.2,
+      "Unknown": 0.2193
+     },
+     "group_sizes": {
+      "Middle": 1845,
+      "High": 1334,
+      "Unknown": 1263,
+      "Low": 651
+     },
+     "recall_ratio": 0.835
+    },
+    "CreditRating": {
+     "selection_ratio": 0.7088,
+     "selection_by_group": {
+      "1-Highest": 0.2254,
+      "2-High": 0.1963,
+      "3-Good": 0.2187,
+      "4-Medium": 0.1699,
+      "5-Low": 0.1876,
+      "6-VeryLow": 0.2397,
+      "7-Lowest": 0.2179
+     },
+     "group_sizes": {
+      "2-High": 1921,
+      "3-Good": 846,
+      "1-Highest": 803,
+      "5-Low": 661,
+      "4-Medium": 518,
+      "7-Lowest": 234,
+      "6-VeryLow": 121
+     },
+     "recall_ratio": 0.7308
+    },
+    "area_type": {
+     "selection_ratio": 0.6574,
+     "selection_by_group": {
+      "Other": 0.2047,
+      "Rural": 0.2875,
+      "Suburban": 0.1933,
+      "Town": 0.189
+     },
+     "group_sizes": {
+      "Other": 2526,
+      "Suburban": 1552,
+      "Town": 783,
+      "Rural": 240
+     },
+     "recall_ratio": 0.6554
+    }
+   },
+   "performance": {
+    "roc_auc": 0.6778,
+    "precision": 0.4942,
+    "recall": 0.3413
+   },
+   "alerts": [
+    {
+     "type": "fairness",
+     "level": "escalate",
+     "detail": "hh_age_band recall ratio 0.59 (second batch in a row)"
+    },
+    {
+     "type": "fairness",
+     "level": "warning",
+     "detail": "income_band selection ratio 0.76"
+    },
+    {
+     "type": "fairness",
+     "level": "escalate",
+     "detail": "CreditRating selection ratio 0.71 (second batch in a row)"
+    },
+    {
+     "type": "fairness",
+     "level": "escalate",
+     "detail": "CreditRating recall ratio 0.73 (second batch in a row)"
+    },
+    {
+     "type": "fairness",
+     "level": "escalate",
+     "detail": "area_type selection ratio 0.66 (second batch in a row)"
+    },
+    {
+     "type": "fairness",
+     "level": "escalate",
+     "detail": "area_type recall ratio 0.66 (second batch in a row)"
+    }
+   ]
+  },
+  {
+   "batch": "S1",
+   "source": "SIMULATED stress test",
+   "simulated": true,
+   "customers": 5105,
+   "flag_rate": 0.7248,
+   "mean_score": 0.5233,
+   "missing_share": 0.0,
+   "score_psi": 2.1572,
+   "feature_psi": {
+    "Handset age (days)": 2.5733,
+    "Change in minutes vs prior period": 1.3443,
+    "Months in service": 0.0056,
+    "Dropped/blocked per 100 min": 1.4601,
+    "Lines on account": 0.0,
+    "Revenue per minute": 0.4318,
+    "Recurring plan charge": 0.0033,
+    "Monthly minutes": 0.277,
+    "Monthly revenue": 0.0033,
+    "Share of minutes in overage": 0.0707
+   },
+   "fairness": {
+    "hh_age_band": {
+     "selection_ratio": 0.8334,
+     "selection_by_group": {
+      "18-34": 0.7065,
+      "35-49": 0.7483,
+      "50-64": 0.7693,
+      "65+": 0.8077,
+      "Unknown": 0.6731
+     },
+     "group_sizes": {
+      "Unknown": 1450,
+      "35-49": 1438,
+      "18-34": 1046,
+      "50-64": 997,
+      "65+": 156
+     }
+    },
+    "income_band": {
+     "selection_ratio": 0.8371,
+     "selection_by_group": {
+      "High": 0.7744,
+      "Low": 0.6482,
+      "Middle": 0.7507,
+      "Unknown": 0.6722
+     },
+     "group_sizes": {
+      "Middle": 1845,
+      "High": 1334,
+      "Unknown": 1263,
+      "Low": 651
+     }
+    },
+    "CreditRating": {
+     "selection_ratio": 0.7315,
+     "selection_by_group": {
+      "1-Highest": 0.8107,
+      "2-High": 0.7579,
+      "3-Good": 0.74,
+      "4-Medium": 0.6274,
+      "5-Low": 0.593,
+      "6-VeryLow": 0.7603,
+      "7-Lowest": 0.6709
+     },
+     "group_sizes": {
+      "2-High": 1921,
+      "3-Good": 846,
+      "1-Highest": 803,
+      "5-Low": 661,
+      "4-Medium": 518,
+      "7-Lowest": 234,
+      "6-VeryLow": 121
+     }
+    },
+    "area_type": {
+     "selection_ratio": 0.9101,
+     "selection_by_group": {
+      "Other": 0.7015,
+      "Rural": 0.7708,
+      "Suburban": 0.7416,
+      "Town": 0.751
+     },
+     "group_sizes": {
+      "Other": 2526,
+      "Suburban": 1552,
+      "Town": 783,
+      "Rural": 240
+     }
+    }
+   },
+   "alerts": [
+    {
+     "type": "prediction_drift",
+     "level": "alert",
+     "detail": "score PSI 2.16"
+    },
+    {
+     "type": "data_drift",
+     "level": "alert",
+     "detail": "Handset age (days) PSI 2.57"
+    },
+    {
+     "type": "data_drift",
+     "level": "alert",
+     "detail": "Change in minutes vs prior period PSI 1.34"
+    },
+    {
+     "type": "data_drift",
+     "level": "alert",
+     "detail": "Dropped/blocked per 100 min PSI 1.46"
+    },
+    {
+     "type": "data_drift",
+     "level": "alert",
+     "detail": "Revenue per minute PSI 0.43"
+    },
+    {
+     "type": "data_drift",
+     "level": "alert",
+     "detail": "Monthly minutes PSI 0.28"
+    },
+    {
+     "type": "call_budget",
+     "level": "alert",
+     "detail": "72.5% of customers flagged"
+    },
+    {
+     "type": "fairness",
+     "level": "warning",
+     "detail": "CreditRating selection ratio 0.73"
+    }
+   ]
+  }
+ ],
+ "holdout_pooled": {
+  "customers": 20000,
+  "flag_rate": 0.2015,
+  "fairness": {
+   "hh_age_band": {
+    "selection_ratio": 0.8431,
+    "selection_by_group": {
+     "18-34": 0.1974,
+     "35-49": 0.2062,
+     "50-64": 0.194,
+     "65+": 0.2301,
+     "Unknown": 0.2012
+    },
+    "group_sizes": {
+     "Unknown": 5722,
+     "35-49": 5554,
+     "18-34": 4028,
+     "50-64": 3980,
+     "65+": 652
+    }
+   },
+   "income_band": {
+    "selection_ratio": 0.9144,
+    "selection_by_group": {
+     "High": 0.1978,
+     "Low": 0.1897,
+     "Middle": 0.2075,
+     "Unknown": 0.2023
+    },
+    "group_sizes": {
+     "Middle": 6999,
+     "High": 5586,
+     "Unknown": 4903,
+     "Low": 2483
+    }
+   },
+   "CreditRating": {
+    "selection_ratio": 0.6412,
+    "selection_by_group": {
+     "1-Highest": 0.2302,
+     "2-High": 0.2052,
+     "3-Good": 0.2184,
+     "4-Medium": 0.1861,
+     "5-Low": 0.1476,
+     "6-VeryLow": 0.1991,
+     "7-Lowest": 0.1939
+    },
+    "group_sizes": {
+     "2-High": 7357,
+     "1-Highest": 3389,
+     "3-Good": 3279,
+     "5-Low": 2629,
+     "4-Medium": 2063,
+     "7-Lowest": 825,
+     "6-VeryLow": 457
+    }
+   },
+   "area_type": {
+    "selection_ratio": 0.7894,
+    "selection_by_group": {
+     "Other": 0.2005,
+     "Rural": 0.2469,
+     "Suburban": 0.1949,
+     "Town": 0.2041
+    },
+    "group_sizes": {
+     "Other": 9640,
+     "Suburban": 6434,
+     "Town": 2955,
+     "Rural": 964
+    }
+   }
+  }
+ },
+ "retraining_triggered": false
+}

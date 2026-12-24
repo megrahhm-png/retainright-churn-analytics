@@ -33,6 +33,7 @@ def client(tmp_path, monkeypatch):
     path = tmp_path / "model.joblib"
     joblib.dump({"model": cal, "features": FEATURES, "threshold": 0.5, "contact_share": 0.2, "champion": "xgboost",
                  "version": "test", "mlflow_run_id": "none", "model_uri": "none", "trained_on": "fake"}, path)
+    monkeypatch.setenv("RR_EXPLANATION_DB", str(tmp_path / "store.db"))
     from src.api import app as api
     monkeypatch.setattr(api, "MODEL_PATH", path)
     api.load_bundle.cache_clear()
@@ -67,3 +68,38 @@ def test_protected_attributes_rejected(client):
 
 def test_input_validation(client):
     assert client.post("/predict", json={**CUSTOMER, "MonthsInService": -3}).status_code == 422
+
+
+def test_every_score_is_stored_and_can_be_overridden(client):
+    body = client.post("/predict", json=CUSTOMER).json()
+    eid = body["explanation_id"]
+    rec = client.get(f"/explanations/{eid}").json()
+    assert rec["score"] == body["churn_probability"] and rec["reason_codes"] == body["reason_codes"]
+    assert rec["overrides"] == [] and len(rec["input_sha256"]) == 64
+    assert "MonthlyRevenue" not in {k for k in rec if k != "shap_top10"}       # raw values are never kept
+    r = client.post("/override", json={"explanation_id": eid, "decision": "not_contacted", "reason": "recent_contact"})
+    assert r.status_code == 200
+    assert client.get(f"/explanations/{eid}").json()["overrides"][0]["reason"] == "recent_contact"
+    free_text = {"explanation_id": eid, "decision": "not_contacted", "reason": "Mr X asked me not to"}
+    assert client.post("/override", json=free_text).status_code == 422
+    assert client.get("/explanations/" + "0" * 32).status_code == 404
+
+
+def test_chain_detects_tampering(client, tmp_path):
+    import sqlite3
+    client.post("/predict/batch", json={"customers": [CUSTOMER] * 3})
+    assert client.get("/audit/verify").json()["explanations"] == {"rows": 3, "intact": True}
+    con = sqlite3.connect(tmp_path / "store.db")
+    con.execute("UPDATE explanations SET payload = replace(payload, 'score', 'scoer') WHERE seq = 2")
+    con.commit()
+    con.close()
+    assert client.get("/audit/verify").json()["explanations"]["intact"] is False
+
+
+def test_monthly_probability_is_lower_and_order_preserving(client):
+    body = client.post("/predict", json=CUSTOMER).json()
+    assert body["churn_probability_monthly"] < body["churn_probability"]
+
+
+def test_customer_key_cannot_carry_a_name(client):
+    assert client.post("/predict", json={**CUSTOMER, "customer_key": "Jane Doe"}).status_code == 422

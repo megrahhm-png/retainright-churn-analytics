@@ -26,3 +26,6 @@ gx_project/gx/uncommitted/
 !models/retainright_churn_model.joblib
 # Module 4: aggregate result tables (no customer rows)
 !reports/*.csv
+# Final project: explanation store databases and training by-products
+logs/*.db
+catboost_info/

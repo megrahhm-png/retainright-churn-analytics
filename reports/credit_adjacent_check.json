@@ -1,0 +1,9 @@
+{
+  "field": "AdjustmentsToCreditRating",
+  "share_nonzero": 0.03623898139079334,
+  "auc_with": 0.6723560661132659,
+  "auc_neutralised": 0.6723771114038538,
+  "flags_changed": 6,
+  "customers": 10210,
+  "max_abs_score_change": 0.09244635677768132
+}

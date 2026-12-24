@@ -1,0 +1,203 @@
+schema: '2.0'
+stages:
+  etl:
+    cmd: python -m pipeline.retainright_flow
+    deps:
+    - path: configs/access_policy.yaml
+      hash: md5
+      md5: f8b93fa18d49e06777b63b9fb525e070
+      size: 1456
+    - path: data/raw/cell2cellholdout.csv
+      hash: md5
+      md5: 4a1ef2f2f325246e6ff605fae244a56a
+      size: 5193391
+    - path: data/raw/cell2celltrain.csv
+      hash: md5
+      md5: 4e746027551a40b649677606bd4e80a3
+      size: 13365153
+    - path: pipeline/retainright_flow.py
+      hash: md5
+      md5: 6721a9225e4841b6fb9231eca3e3866a
+      size: 8280
+    - path: src/data
+      hash: md5
+      md5: ac048e3da4dec860b0db57cf14d7118e.dir
+      size: 41258
+      nfiles: 10
+    - path: src/fairness/representation.py
+      hash: md5
+      md5: 09c7e7ff7b3ce506e2c47e6fc3e6ce54
+      size: 4637
+    - path: src/features
+      hash: md5
+      md5: 9f159c723a4a18e8b6b11bd2ae4e7fea.dir
+      size: 7444
+      nfiles: 4
+    - path: src/governance
+      hash: md5
+      md5: 2a0ed238ca3a45e2142c4ed31b5c64e4.dir
+      size: 29785
+      nfiles: 6
+    - path: src/privacy
+      hash: md5
+      md5: f1200f4210e9febd805e1912ac9032de.dir
+      size: 14797
+      nfiles: 4
+    params:
+      configs/params.yaml:
+        split:
+          test_size: 0.2
+          validation_size: 0.2
+          random_state: 42
+          stratify: true
+    outs:
+    - path: data/processed/churn_features.parquet
+      hash: md5
+      md5: 139cd81413be6515bd555bb3862bba03
+      size: 5207893
+    - path: data/processed/dashboard_segment_feed.parquet
+      hash: md5
+      md5: 0fa733bd8eb7a55a2ea16f1913552055
+      size: 11727
+    - path: data/restricted/fairness_attributes.parquet
+      hash: md5
+      md5: 990115111c73c0b42760dc78c2817adc
+      size: 1427736
+    - path: reports/bias_report.json
+      hash: md5
+      md5: 1f3640f8adfd2f8748a312782ec407e1
+      size: 7208
+    - path: reports/pipeline_manifest.json
+      hash: md5
+      md5: be0241a0429f7338ea0d5b6a6e24375d
+      size: 2833
+    - path: reports/validation_summary.json
+      hash: md5
+      md5: b0cc1e9bfe22eec1739b92af918d3800
+      size: 7984
+  train:
+    cmd: python -m src.models.train
+    deps:
+    - path: data/processed/churn_features.parquet
+      hash: md5
+      md5: 139cd81413be6515bd555bb3862bba03
+      size: 5207893
+    - path: src/models/features.py
+      hash: md5
+      md5: 48af08360b0c4619bf08c2cd621c49c2
+      size: 7800
+    - path: src/models/train.py
+      hash: md5
+      md5: 9c8b731e467f955b3b5cfc2002615ed0
+      size: 12112
+    params:
+      configs/params.yaml:
+        model:
+          baseline: logistic_regression
+          champion: catboost
+          challengers:
+          - random_forest
+          - xgboost
+          calibration: sigmoid
+          realistic_monthly_churn_rate: 0.02
+        split:
+          test_size: 0.2
+          validation_size: 0.2
+          random_state: 42
+          stratify: true
+    outs:
+    - path: models/retainright_churn_model.joblib
+      hash: md5
+      md5: fcab850aec281424be71a22f6bd74fbd
+      size: 605417
+    - path: reports/model_results.json
+      hash: md5
+      md5: 8a84a5c8cfb2d7aa4163a3bc066ba160
+      size: 6439
+  fairness_audit:
+    cmd: python -m src.fairness.run_fairness
+    deps:
+    - path: data/restricted/fairness_attributes.parquet
+      hash: md5
+      md5: 990115111c73c0b42760dc78c2817adc
+      size: 1427736
+    - path: models/retainright_churn_model.joblib
+      hash: md5
+      md5: fcab850aec281424be71a22f6bd74fbd
+      size: 605417
+    - path: src/fairness/audit.py
+      hash: md5
+      md5: 3f95d428569f453e16112654c3ec2a20
+      size: 3571
+    - path: src/fairness/run_fairness.py
+      hash: md5
+      md5: 9517893f09fbb2bcb943002975d6cb01
+      size: 8847
+    params:
+      configs/params.yaml:
+        fairness:
+          min_selection_rate_ratio: 0.8
+          min_recall_ratio: 0.8
+          credit_group_thresholds: false
+    outs:
+    - path: reports/fairness_report.json
+      hash: md5
+      md5: 522a052690f081c34856cbefaa48369e
+      size: 14551
+  optimize_offers:
+    cmd: python -m src.prescriptive.optimize_offers
+    deps:
+    - path: models/retainright_churn_model.joblib
+      hash: md5
+      md5: fcab850aec281424be71a22f6bd74fbd
+      size: 605417
+    - path: src/models/calibrate.py
+      hash: md5
+      md5: 192af9abada87367ae6d5f4c2caa3546
+      size: 1104
+    - path: src/prescriptive/optimize_offers.py
+      hash: md5
+      md5: b637077e13b4e538da57e70d48c70d6e
+      size: 5434
+    params:
+      configs/params.yaml:
+        prescriptive:
+          monthly_budget_usd: 50000
+          actions:
+          - network_fix
+          - handset_upgrade
+          - plan_rightsizing
+          - loyalty_credit
+          - no_contact
+    outs:
+    - path: reports/offer_optimization.json
+      hash: md5
+      md5: f97ad3f99ac4e7683efdae0611b66c41
+      size: 2654
+  monitor:
+    cmd: python -m src.monitoring.run_monitoring
+    deps:
+    - path: data/processed/churn_features.parquet
+      hash: md5
+      md5: 139cd81413be6515bd555bb3862bba03
+      size: 5207893
+    - path: models/retainright_churn_model.joblib
+      hash: md5
+      md5: fcab850aec281424be71a22f6bd74fbd
+      size: 605417
+    - path: src/monitoring
+      hash: md5
+      md5: b92ed0dfd46289b3cc9fd594840c66d2.dir
+      size: 33849
+      nfiles: 6
+    params:
+      configs/params.yaml:
+        monitoring:
+          psi_alert: 0.2
+          auc_drop_alert: 0.03
+          consecutive_batches_to_escalate: 2
+    outs:
+    - path: dashboards/monitoring/assets/monitoring.json
+      hash: md5
+      md5: c6f44714b11f02174ab832c8dfad341e
+      size: 19678
