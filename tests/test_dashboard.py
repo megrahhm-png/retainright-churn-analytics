@@ -47,15 +47,28 @@ def test_fairness_groups_respect_minimum_size():
 
 
 @pytest.mark.parametrize("page", ["page_overview", "page_campaign", "page_drivers", "page_customers",
-                                  "page_whatif", "page_fairness", "page_limits"])
+                                  "page_whatif", "page_explain", "page_fairness", "page_limits"])
 def test_every_page_renders(page, tmp_path, monkeypatch):
     if not (ROOT / "models/retainright_churn_model.joblib").exists():
         pytest.skip("model artifact not present")
     st_testing = pytest.importorskip("streamlit.testing.v1")
     monkeypatch.setenv("RR_AUDIT_LOG", str(tmp_path / "audit.jsonl"))
+    monkeypatch.setenv("RR_EXPLANATION_DB", str(tmp_path / "x.db"))
     script = (f"import runpy, streamlit as st\n"
               f"st.navigation = lambda pages, **k: type('N', (), {{'run': lambda self: None}})()\n"
               f"g = runpy.run_path({str(APP)!r})\n"
               f"g[{page!r}]()\n")
     at = st_testing.AppTest.from_string(script, default_timeout=180).run()
+    assert not at.exception, [e.message for e in at.exception]
+
+
+@pytest.mark.parametrize("page", ["page_status", "page_drift", "page_performance", "page_fairness", "page_evidently"])
+def test_every_monitoring_page_renders(page):
+    st_testing = pytest.importorskip("streamlit.testing.v1")
+    app = ROOT / "dashboards/monitoring/app.py"
+    script = (f"import runpy, streamlit as st\n"
+              f"st.navigation = lambda pages, **k: type('N', (), {{'run': lambda self: None}})()\n"
+              f"g = runpy.run_path({str(app)!r})\n"
+              f"g[{page!r}]()\n")
+    at = st_testing.AppTest.from_string(script, default_timeout=60).run()
     assert not at.exception, [e.message for e in at.exception]

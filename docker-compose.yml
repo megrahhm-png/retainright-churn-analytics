@@ -1,0 +1,47 @@
+# RetainRight on one machine.
+#   docker compose up --build                       API :8000, dashboard :8501, monitoring :8502, MLflow :5000
+#   docker compose --profile batch run --rm pipeline           rebuild the data (needs ./data/raw and .env)
+#   docker compose --profile batch run --rm monitoring-job     refresh drift, performance and fairness results
+#   docker compose --profile batch run --rm retrain            challenger vs champion; never promotes by itself
+services:
+  api:
+    build: {context: ., dockerfile: docker/api.Dockerfile}
+    ports: ["8000:8000"]
+    volumes: ["api-logs:/app/logs"]          # audit log and explanation store survive restarts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      start_period: 20s
+  dashboard:
+    build: {context: ., dockerfile: docker/dashboard.Dockerfile, args: {APP_DIR: dashboards/streamlit}}
+    environment: {RR_API_URL: "http://api:8000"}
+    ports: ["8501:8501"]
+    depends_on: {api: {condition: service_healthy}}
+  monitoring:
+    build: {context: ., dockerfile: docker/dashboard.Dockerfile, args: {APP_DIR: dashboards/monitoring}}
+    ports: ["8502:8501"]
+    volumes: ["./dashboards/monitoring/assets:/app/dashboards/monitoring/assets:ro"]
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.19.0
+    command: mlflow server --backend-store-uri sqlite:////mlruns/mlflow.db --host 0.0.0.0 --port 5000
+    ports: ["5000:5000"]
+    volumes: ["./mlruns:/mlruns"]
+  pipeline:
+    profiles: [batch]
+    build: {context: ., dockerfile: Dockerfile}
+    env_file: [{path: .env, required: false}]
+    volumes: ["./data:/app/data", "./reports:/app/reports", "./logs:/app/logs"]
+  monitoring-job:
+    profiles: [batch]
+    build: {context: ., dockerfile: docker/jobs.Dockerfile}
+    volumes: ["./data:/app/data:ro", "./dashboards/monitoring/assets:/app/dashboards/monitoring/assets"]
+  retrain:
+    profiles: [batch]
+    build: {context: ., dockerfile: docker/jobs.Dockerfile}
+    command: python -m src.models.retrain --force
+    environment: {MLFLOW_TRACKING_URI: "http://mlflow:5000"}
+    depends_on: [mlflow]
+    volumes: ["./data:/app/data:ro", "./reports:/app/reports",
+              "./dashboards/monitoring/assets:/app/dashboards/monitoring/assets:ro"]
+volumes:
+  api-logs:

@@ -16,8 +16,9 @@ features:
   leakage_check: [MadeCallToRetentionTeam, RetentionCalls, RetentionOffersAccepted]
 model:
   baseline: logistic_regression
-  challenger: xgboost
-  calibration: isotonic
+  champion: catboost          # v0.5.0; XGBoost and random forest are the challengers (docs/DECISION_LOG.md)
+  challengers: [random_forest, xgboost]
+  calibration: sigmoid
   realistic_monthly_churn_rate: 0.02   # recalibration target (assumption A-02)
 targets:
   min_roc_auc: 0.70
@@ -25,6 +26,11 @@ targets:
 fairness:
   min_selection_rate_ratio: 0.80
   min_recall_ratio: 0.80
+  credit_group_thresholds: false   # breaches the Charter unless the Committee grants an exception
+monitoring:
+  psi_alert: 0.20
+  auc_drop_alert: 0.03
+  consecutive_batches_to_escalate: 2
 prescriptive:
   monthly_budget_usd: 50000
   actions: [network_fix, handset_upgrade, plan_rightsizing, loyalty_credit, no_contact]

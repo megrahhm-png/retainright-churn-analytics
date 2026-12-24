@@ -1,0 +1,16 @@
+name: Live service check
+on:
+  schedule:
+    - cron: "0 5 * * *"      # 08:00 in Dar es Salaam
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Real /predict call plus both dashboards (allows for a free-tier cold start)
+        run: >
+          python scripts/smoke_test.py --api https://retainright-churn-api.onrender.com
+          --web https://retainright-churn.streamlit.app https://retainright-monitoring.streamlit.app

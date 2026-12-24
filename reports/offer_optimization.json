@@ -1,0 +1,118 @@
+{
+  "customers": 10210,
+  "max_contacts": 2042,
+  "budget_usd": 50000,
+  "opted_out": 167,
+  "actions": {
+    "network_fix": {
+      "cost": 15.0,
+      "accept": 0.15
+    },
+    "handset_upgrade": {
+      "cost": 60.0,
+      "accept": 0.3
+    },
+    "plan_rightsizing": {
+      "cost": 10.0,
+      "accept": 0.2
+    },
+    "loyalty_credit": {
+      "cost": 25.0,
+      "accept": 0.15
+    }
+  },
+  "months_of_value": 12,
+  "current_rule": {
+    "contacts": 2042,
+    "leavers_reached": 567,
+    "leaver_revenue": 67909
+  },
+  "runs": [
+    {
+      "base_rate": "file_28.8pct",
+      "scenario": "conservative",
+      "contacts": 2042,
+      "spend_usd": 22920,
+      "expected_net_value_usd": 69961,
+      "leavers_reached": 760,
+      "leaver_revenue": 74172,
+      "actions": {
+        "plan_rightsizing": 1917,
+        "network_fix": 74,
+        "handset_upgrade": 39,
+        "loyalty_credit": 12
+      }
+    },
+    {
+      "base_rate": "file_28.8pct",
+      "scenario": "base",
+      "contacts": 2042,
+      "spend_usd": 34075,
+      "expected_net_value_usd": 166560,
+      "leavers_reached": 771,
+      "leaver_revenue": 75182,
+      "actions": {
+        "plan_rightsizing": 1706,
+        "handset_upgrade": 261,
+        "network_fix": 52,
+        "loyalty_credit": 23
+      }
+    },
+    {
+      "base_rate": "file_28.8pct",
+      "scenario": "optimistic",
+      "contacts": 2042,
+      "spend_usd": 49965,
+      "expected_net_value_usd": 270465,
+      "leavers_reached": 776,
+      "leaver_revenue": 75325,
+      "actions": {
+        "plan_rightsizing": 1384,
+        "handset_upgrade": 577,
+        "network_fix": 52,
+        "loyalty_credit": 29
+      }
+    },
+    {
+      "base_rate": "live_2pct",
+      "scenario": "conservative",
+      "contacts": 77,
+      "spend_usd": 770,
+      "expected_net_value_usd": 368,
+      "leavers_reached": 36,
+      "leaver_revenue": 6137,
+      "actions": {
+        "plan_rightsizing": 77
+      }
+    },
+    {
+      "base_rate": "live_2pct",
+      "scenario": "base",
+      "contacts": 364,
+      "spend_usd": 3695,
+      "expected_net_value_usd": 2435,
+      "leavers_reached": 170,
+      "leaver_revenue": 21514,
+      "actions": {
+        "plan_rightsizing": 355,
+        "network_fix": 8,
+        "loyalty_credit": 1
+      }
+    },
+    {
+      "base_rate": "live_2pct",
+      "scenario": "optimistic",
+      "contacts": 788,
+      "spend_usd": 8130,
+      "expected_net_value_usd": 6463,
+      "leavers_reached": 343,
+      "leaver_revenue": 36858,
+      "actions": {
+        "plan_rightsizing": 759,
+        "network_fix": 22,
+        "loyalty_credit": 6,
+        "handset_upgrade": 1
+      }
+    }
+  ]
+}

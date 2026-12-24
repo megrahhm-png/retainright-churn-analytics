@@ -1,0 +1,93 @@
+{
+  "trigger": "manual (--force)",
+  "champion_version": "0.5.0",
+  "new_labelled_rows": 5105,
+  "train_rows": 35732,
+  "evaluation_rows": 5105,
+  "performance": {
+    "champion": {
+      "roc_auc": 0.6778,
+      "pr_auc": 0.4651,
+      "top_decile_lift": 1.9219,
+      "brier": 0.19,
+      "accuracy": 0.7038,
+      "precision": 0.4942,
+      "recall": 0.3413,
+      "f1": 0.4038,
+      "flag_rate": 0.2029,
+      "tp": 512.0,
+      "fp": 524.0,
+      "fn": 988.0,
+      "tn": 3081.0
+    },
+    "challenger": {
+      "roc_auc": 0.6791,
+      "pr_auc": 0.471,
+      "top_decile_lift": 1.9619,
+      "brier": 0.1894,
+      "accuracy": 0.7081,
+      "precision": 0.5048,
+      "recall": 0.3507,
+      "f1": 0.4138,
+      "flag_rate": 0.2041,
+      "tp": 526.0,
+      "fp": 516.0,
+      "fn": 974.0,
+      "tn": 3089.0
+    }
+  },
+  "fairness": {
+    "champion": {
+      "hh_age_band": {
+        "selection_ratio": 0.8554,
+        "recall_ratio": 0.5879,
+        "passes": false
+      },
+      "income_band": {
+        "selection_ratio": 0.7634,
+        "recall_ratio": 0.835,
+        "passes": false
+      },
+      "CreditRating": {
+        "selection_ratio": 0.7088,
+        "recall_ratio": 0.7308,
+        "passes": false
+      },
+      "area_type": {
+        "selection_ratio": 0.6574,
+        "recall_ratio": 0.6554,
+        "passes": false
+      }
+    },
+    "challenger": {
+      "hh_age_band": {
+        "selection_ratio": 0.7917,
+        "recall_ratio": 0.5845,
+        "passes": false
+      },
+      "income_band": {
+        "selection_ratio": 0.7592,
+        "recall_ratio": 0.862,
+        "passes": false
+      },
+      "CreditRating": {
+        "selection_ratio": 0.7289,
+        "recall_ratio": 0.8333,
+        "passes": false
+      },
+      "area_type": {
+        "selection_ratio": 0.7006,
+        "recall_ratio": 0.6945,
+        "passes": false
+      }
+    }
+  },
+  "checks": {
+    "auc_gain_at_least_0.002": false,
+    "lift_not_lower": true,
+    "fairness_passes_not_fewer": true,
+    "worst_fairness_ratio_not_lower": false
+  },
+  "recommendation": "keep champion",
+  "auto_promoted": false
+}

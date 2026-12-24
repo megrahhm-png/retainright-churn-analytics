@@ -11,7 +11,7 @@ Policy file: `configs/access_policy.yaml`; enforcement: `src/governance/audit.py
 | interim | pseudonymized, uncleaned | read/write | read | - | - | - | - | 90 days |
 | processed | `churn_features`, dashboard feed | read/write | read | read | read | - | - | 730 days |
 | fairness | protected attributes | write | - | - | read | - | - | 730 days |
-| audit | privacy audit log | write | read | - | read | read | - | 1,095 days |
+| audit | privacy audit log, explanation store | write | read | - | read | read | - | 1,095 days |
 
 Retention agents see only scores and reason codes in the CRM. Retention periods cover the FCC CPNI rule that
 campaign records be kept at least one year (47 C.F.R. § 64.2009) and the Module 2 commitment to delete raw data
@@ -23,7 +23,8 @@ campaign records be kept at least one year (47 C.F.R. § 64.2009) and the Module
 2. **Least privilege:** default deny; the container runs as non-root user `pipeline` (uid 10001).
 3. **Quality gates:** raw and processed Great Expectations suites; failing a processed check blocks publish.
 4. **Fairness gate:** bias flags go to the Ethics Committee before Module 4 modelling (ticket RR-12).
-5. **Change control:** pull request plus CI (ruff, pytest, Docker build); tagged releases per module.
+5. **Change control:** CI (ruff, pytest, container test) and tagged releases. Pull requests are used from v1.0.0; earlier
+   modules were committed straight to `main`.
 6. **Data-subject requests:** deletion by `customer_key` propagates to processed, fairness and feed tables.
 7. **Privacy audit log:** JSON lines via Python `logging`, append-only, no customer-level values; see
    `docs/privacy_audit_log_sample.jsonl` (17 pipeline events plus 2 denied access attempts).

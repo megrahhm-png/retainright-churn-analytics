@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("RR_MODEL_PATH", str(ROOT / "models/retainright_churn_model.joblib"))
 os.environ.setdefault("RR_AUDIT_LOG", str(ROOT / "logs/dashboard_audit.jsonl"))
+os.environ.setdefault("RR_EXPLANATION_DB", str(ROOT / "logs/dashboard_explanations.db"))
 os.environ.setdefault("RR_ACCESS_POLICY", str(ROOT / "configs/access_policy.yaml"))
 ASSETS = Path(__file__).parent / "assets"
 
@@ -181,7 +182,7 @@ def page_overview():
     card(c[0], "Ranking quality (ROC-AUC)", f"{p['roc_auc']:.3f}", "target 0.70", p["roc_auc"] >= 0.70)
     card(c[1], "Top-10% lift", f"{p['top_decile_lift']:.2f}x", "target 2.0x", p["top_decile_lift"] >= 2.0)
     card(c[2], "Revenue at risk reached vs today", f"{ev / rule - 1:+.0%}", "target +15%", ev / rule - 1 >= 0.15)
-    card(c[3], "Fairness gate (4 groups)", "3 of 4", "with credit-group thresholds", False)
+    card(c[3], "Fairness gate (4 groups)", "1 of 4", "released model, no adjustment", False)
     cov = K["reason_code_coverage"]
     card(c[4], "Flags with 3 reasons", f"{cov['with_3_codes'] / cov['flagged']:.0%}", "target 100%",
          cov["with_3_codes"] == cov["flagged"])
@@ -257,6 +258,19 @@ def page_campaign():
     st.info("Pure risk ranking finds the most leavers but many are on smaller bills. Ranking by risk x bill "
             "(expected revenue at risk) reaches about 11% more leaver revenue than today's rule at a 20% budget, "
             "short of the 15% goal. The assumptions above change the dollar values, not the ranking of the rules.")
+    offers = asset("offer_optimization.json")
+    st.subheader("Reality check: the same optimizer at a real-world churn rate")
+    st.write("The data file holds 29% leavers; a real carrier loses about 2% of customers a month (assumption A-02). The "
+             "optimizer picks at most one offer per customer within the $50,000 budget and 2,042 calls, and skips anyone "
+             "who opted out of marketing.")
+    names = {"file_28.8pct": "29% (this data file)", "live_2pct": "2% (realistic month)"}
+    t = pd.DataFrame([{"Churn rate": names[x["base_rate"]], "Offer acceptance scenario": x["scenario"].title(),
+                       "Customers worth contacting": x["contacts"], "Offer spend (USD)": x["spend_usd"],
+                       "Expected net value (USD)": x["expected_net_value_usd"]} for x in offers["runs"]])
+    st.dataframe(t.style.format({"Customers worth contacting": "{:,}", "Offer spend (USD)": "${:,}",
+                                 "Expected net value (USD)": "${:,}"}), hide_index=True, width="stretch")
+    st.warning("At 2% churn the campaign is worth very little: about $2,400 for this customer group in the base scenario. "
+               "Acceptance rates and offer costs are assumptions, so only a randomised pilot can settle the value.")
     st.caption("Measured on the 10,210 test customers the model never saw. Save rate, months and cost are "
                "assumptions applied equally to every rule.")
 
@@ -390,12 +404,63 @@ def page_whatif():
 
 
 # ----------------------------------------------------------------------------------------------------------
+def page_explain():
+    st.markdown("<div class='rr-band'>Explainability: SHAP, LIME, counterfactuals and the audit record</div>",
+                unsafe_allow_html=True)
+    tabs = st.tabs(["All customers (SHAP)", "One customer (SHAP and LIME)", "What would change it", "Explanation store"])
+    with tabs[0]:
+        left, r = st.columns([3, 2])
+        left.image(str(ASSETS / "shap_beeswarm.png"), caption="Each dot is one of 2,000 test customers. Right of zero "
+                   "raises churn risk; red means a high value of that factor.")
+        r.markdown("**How to read it**\n"
+                   "- Old phones (red, right) raise risk; new phones lower it.\n"
+                   "- A sharp fall in minutes (blue, right) raises risk.\n"
+                   "- Months 11-16 raise risk: the contract-renewal window.\n"
+                   "- More dropped or blocked calls per 100 minutes raise risk.\n\n"
+                   "These are associations. They do not prove that a new phone will keep a customer.")
+    ex = asset("exemplars.json")
+    with tabs[1]:
+        who = st.radio("Customer", ["Customer A", "Customer B", "Customer C"], horizontal=True, key="xai_who")
+        L = asset("lime.json")[who]
+        d = contributions(ex[who]["fields"]).iloc[::-1]
+        left, r = st.columns(2)
+        fig = go.Figure(go.Bar(y=d["plain"], x=d["shap"], orientation="h",
+                               marker_color=[BLACK if v > 0 else "#BDBDBD" for v in d["shap"]]))
+        left.plotly_chart(base_layout(fig, h=400, title="SHAP (computed live)", xaxis_title="Influence, log-odds"),
+                          width="stretch")
+        le = pd.DataFrame(L["lime"], columns=["rule", "weight"]).iloc[::-1]
+        fig = go.Figure(go.Bar(y=le["rule"], x=le["weight"], orientation="h", marker_line_color=BLACK,
+                               marker_line_width=0.6, marker_color=[YELLOW if v > 0 else "#E3E3E3" for v in le["weight"]]))
+        r.plotly_chart(base_layout(fig, h=400, title="LIME (stored from the validation run)",
+                                   xaxis_title="Influence, probability"), width="stretch")
+        st.info(f"LIME fits a simple local model and explains only part of this score (local R-squared "
+                f"{L['local_r2']:.2f}). It is a cross-check; the reasons given to agents always come from SHAP.")
+    with tabs[2]:
+        cf = K["counterfactuals"]
+        c = st.columns(3)
+        card(c[0], "Would leave the call list with some offer", f"{cf['flip_share']:.0%}", "of 500 flagged customers tested")
+        card(c[1], "With one offer alone", f"{cf['single_lever_share']:.0%}", "most often a handset upgrade")
+        card(c[2], "Not changeable by any offer", f"{1 - cf['flip_share']:.0%}", "needs a conversation, not a discount")
+        st.write("Use page 5 (What-if analysis) to try changes on a sample customer.")
+    with tabs[3]:
+        st.write("Every score writes one record: ID, time, model version, score, cut-off, SHAP values, reasons and a "
+                 "fingerprint of the inputs. Raw usage values are not kept. Records are hash-chained, so an edit is detected.")
+        if st.button("Score Customer A and show the stored record", type="primary"):
+            client, _ = api_client()
+            res = predict(ex["Customer A"]["fields"])
+            st.json(client.get(f"/explanations/{res['explanation_id']}").json())
+            st.write("Chain check:", client.get("/audit/verify").json())
+        st.caption("This demo store lives in the app's temporary disk and is cleared when the app restarts. A production "
+                   "store needs a managed database (docs/EXPLANATION_STORE.md).")
+
+
+# ----------------------------------------------------------------------------------------------------------
 ATTR_NAMES = {"hh_age_band": "Age band", "income_band": "Income group", "CreditRating": "Credit rating",
               "area_type": "Area type"}
 OPT_NAMES = {"champion": "No adjustment (model as trained)", "reweighing": "Reweighing during training",
              "threshold_optimizer_tpr": "Fairlearn equal-recall cut-offs", "threshold_optimizer_dp":
              "Fairlearn equal-selection cut-offs", "group_thresholds_20pct_budget":
-             "Credit-rating cut-offs within the 20% budget (proposed)"}
+             "Credit-rating cut-offs within the 20% budget (option, not activated)"}
 
 
 def page_fairness():
@@ -412,7 +477,8 @@ def page_fairness():
     for col, (a, n) in zip(cols, ATTR_NAMES.items(), strict=True):
         dp, rc = fair[a]["demographic_parity_ratio"], fair[a]["recall_ratio"]
         ok = dp >= 0.8 and rc >= 0.8
-        card(col, n, f"{dp:.2f} / {rc:.2f}", "selection / recall ratio, gate 0.80", ok)
+        shown = [f"{v:.3f}" if .795 <= v < .8 else f"{v:.2f}" for v in (dp, rc)]  # 0.798 must not read as 0.80
+        card(col, n, " / ".join(shown), "selection / recall ratio, gate 0.80", ok)
     gkey = "champion" if opt == "champion" else "credit_group_thresholds"
     a = st.selectbox("Look inside a group", list(ATTR_NAMES), format_func=ATTR_NAMES.get, index=3)
     g = pd.DataFrame(F["groups"][gkey][a])
@@ -448,10 +514,13 @@ def page_fairness():
                                                   "Calls reaching a leaver": "{:.0%}",
                                                   "Groups passing": "{} of 4"}), hide_index=True,
                  width="stretch")
-    st.warning("Status: NOT fully compliant. With credit-rating cut-offs, 3 of 4 groups pass. Rural customers are "
+    st.warning("Status: NOT fully compliant. The released model passes 1 of 4 groups (income). Credit-rating "
+               "cut-offs would lift this to 3 of 4, but they would use credit rating to decide who gets an offer, "
+               "which the Module 1 Charter rules out. They stay switched off unless the Committee grants a written "
+               "exception after legal review. Rural customers are "
                "offered calls more often than suburban ones (27% vs 19%). This favours a group that also churns "
-               "more, and the call is a benefit, but it still breaches the gate. It needs an AI Ethics and Data "
-               "Privacy Committee decision before any pilot.")
+               "more, and the call is a benefit, but it still breaches the gate. Until the Committee decides, scores may "
+               "run only in shadow mode: produced and monitored, not acted on.")
     pc = K["proxy_check"]
     st.caption("Proxy check: demographics explain at most "
                f"{max(v['eta_squared'] for v in pc.values()):.1%} of the variation in risk scores (eta-squared), "
@@ -490,11 +559,13 @@ def page_limits():
     st.plotly_chart(fig, width="stretch")
     st.markdown("""
 **Transparency statement.** RetainRight is a decision-support tool for the retention team. It estimates churn
-risk from account and usage behaviour only. It never uses age, income, credit rating or location to score anyone,
+risk from account and usage behaviour only. It never uses age, income, credit rating or location to score anyone
+(one minor input counts past adjustments to a credit rating; it changed 6 of 10,210 call decisions and will be removed),
 and it never decides prices or denies service. Its accuracy (ROC-AUC 0.672, top-10% lift 1.87) is below the
-Module 1 targets. It does not yet pass the fairness gate for area type. Every flag carries reasons, agents can
-override it, and every score is logged without customer details. The model card, fairness report and code are
-public in the GitHub repository (tag v0.6.0-module5).
+Module 1 targets. It passes the fairness gate on income only; age, credit rating and
+area type fail, so it is cleared for a shadow period and not for live offers. Every flag carries reasons, agents can
+override it with a logged reason, and every score is kept in an explanation store without customer details. The model card, fairness report and code are
+public in the GitHub repository (tag v1.0.0-final).
 """)
 
 
@@ -504,8 +575,9 @@ pages = [st.Page(page_overview, title="1. Overview and goals", url_path="overvie
          st.Page(page_drivers, title="3. What drives risk", url_path="drivers"),
          st.Page(page_customers, title="4. Sample customers", url_path="customers"),
          st.Page(page_whatif, title="5. What-if analysis", url_path="what-if"),
-         st.Page(page_fairness, title="6. Ethical compliance", url_path="fairness"),
-         st.Page(page_limits, title="7. Limits and transparency", url_path="limits")]
+         st.Page(page_explain, title="6. Explainability", url_path="explainability"),
+         st.Page(page_fairness, title="7. Ethical compliance", url_path="fairness"),
+         st.Page(page_limits, title="8. Limits and transparency", url_path="limits")]
 with st.sidebar:
     st.markdown("## RetainRight")
     st.markdown("Customer churn early-warning  \nBAN6800 Data Analytics Capstone  \nHassan Mwalimu Mbega")
@@ -514,5 +586,6 @@ with st.sidebar:
     st.markdown("---")
     st.markdown(f"Model v{K['version']} ({K['champion']}), call cut-off {THR:.0%}")
     st.markdown("Scores served by the Module 4 FastAPI /predict endpoint")
+    st.markdown("[Monitoring dashboard](https://retainright-monitoring.streamlit.app)")
     st.markdown("[Code and model card on GitHub](https://github.com/megrahhm-png/retainright-churn-analytics)")
 nav.run()

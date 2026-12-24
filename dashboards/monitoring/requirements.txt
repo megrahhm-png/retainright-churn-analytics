@@ -1,0 +1,6 @@
+# Streamlit Community Cloud dependencies for dashboards/monitoring/app.py (Python 3.11)
+streamlit==1.68.0
+plotly==7.2.0
+pandas==2.2.3
+pyarrow==17.0.0
+numpy==1.26.4

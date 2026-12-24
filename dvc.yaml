@@ -13,7 +13,7 @@ stages:
       - src/governance
       - configs/access_policy.yaml
     params:
-      - split
+      - configs/params.yaml: [split]
     outs:
       - data/processed/churn_features.parquet
       - data/processed/dashboard_segment_feed.parquet
@@ -27,15 +27,37 @@ stages:
           cache: false
   train:
     cmd: python -m src.models.train
-    deps: [src/models/train.py, data/processed/churn_features.parquet]
-    params: [split, model]
-    outs: [models/model.joblib]
-  evaluate:
-    cmd: python -m src.models.evaluate
-    deps: [src/models/evaluate.py, models/model.joblib]
-    metrics: [reports/metrics.json]
+    deps: [src/models/train.py, src/models/features.py, data/processed/churn_features.parquet]
+    params:
+      - configs/params.yaml: [split, model]
+    outs:
+      - models/retainright_churn_model.joblib:
+          cache: false                       # released artifact is versioned in Git
+    metrics:
+      - reports/model_results.json:
+          cache: false
   fairness_audit:
-    cmd: python -m src.fairness.audit
-    deps: [src/fairness/audit.py, models/model.joblib, data/restricted/fairness_attributes.parquet]
-    params: [fairness]
-    metrics: [reports/fairness.json]
+    cmd: python -m src.fairness.run_fairness
+    deps: [src/fairness/audit.py, src/fairness/run_fairness.py, models/retainright_churn_model.joblib,
+           data/restricted/fairness_attributes.parquet]
+    params:
+      - configs/params.yaml: [fairness]
+    metrics:
+      - reports/fairness_report.json:
+          cache: false
+  optimize_offers:
+    cmd: python -m src.prescriptive.optimize_offers
+    deps: [src/prescriptive/optimize_offers.py, src/models/calibrate.py, models/retainright_churn_model.joblib]
+    params:
+      - configs/params.yaml: [prescriptive]
+    metrics:
+      - reports/offer_optimization.json:
+          cache: false
+  monitor:                                   # separate environment: requirements-monitoring.txt
+    cmd: python -m src.monitoring.run_monitoring
+    deps: [src/monitoring, models/retainright_churn_model.joblib, data/processed/churn_features.parquet]
+    params:
+      - configs/params.yaml: [monitoring]
+    metrics:
+      - dashboards/monitoring/assets/monitoring.json:
+          cache: false
