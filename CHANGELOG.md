@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.0.1] - 2026-12-24
+- Fixed: the API image now names its source repository, so GitHub can publish it to the container registry.
+
 ## [1.0.0-final] - 2026-12-24
 The model is unchanged (v0.5.0). This release joins the module deliverables and adds what was missing.
 - Added the offer optimizer, base-rate rescaling, leakage check and credit-adjacent input check.
