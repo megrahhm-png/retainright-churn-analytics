@@ -97,7 +97,7 @@ def page_drift():
                             yaxis_range=[0, 2.6 if sim else 0.25]), width="stretch")
     fig = go.Figure(go.Bar(x=[b["batch"] for b in use], y=[b["flag_rate"] for b in use], marker_color=BLACK,
                            text=[f"{b['flag_rate']:.1%}" for b in use], textposition="outside"))
-    fig.add_hrect(y0=.15, y1=.25, fillcolor=YELLOW, opacity=.35, line_width=0)
+    fig.add_hrect(y0=.15, y1=.25, fillcolor=YELLOW, opacity=.35, line_width=0, layer="below")
     right.plotly_chart(style(fig, "Share flagged (allowed band 15% to 25%)",
                              yaxis=dict(tickformat=".0%", range=[0, 0.85 if sim else 0.3])), width="stretch")
     d = pd.DataFrame({b["batch"]: b["feature_psi"] for b in use})
@@ -148,7 +148,8 @@ def page_fairness():
             pts = [(b["batch"], b["fairness"][a][metric]) for b in REAL if metric in b["fairness"][a]]
             fig.add_scatter(x=[p[0] for p in pts], y=[p[1] for p in pts], name=n, mode="lines+markers",
                             line=dict(color=colors[a], width=3, dash=dash[a]))
-        fig.add_hline(y=.8, line_dash="dash", line_color=BAD, annotation_text="Gate 0.80")
+        fig.add_hline(y=.8, line_dash="dash", line_color=BAD, annotation_text="Gate 0.80",
+                      annotation_position="bottom left")
         col.plotly_chart(style(fig, title, yaxis_range=[0, 1.05]), width="stretch")
     st.subheader("All 20,000 holdout customers together")
     pooled = M["holdout_pooled"]["fairness"]
@@ -159,7 +160,8 @@ def page_fairness():
                            marker_line_width=.8, text=[f"{v:.1%}" for v in g["selection_by_group"].values()],
                            textposition="outside"))
     fig.add_hline(y=.8 * max(g["selection_by_group"].values()), line_dash="dash", line_color=BAD,
-                  annotation_text="80% of best-served group")
+                  annotation_text="80% of best-served group", annotation_position="bottom left",
+                  annotation_bgcolor="white")
     st.plotly_chart(style(fig, f"Share offered a retention call by {ATTR[a].lower()} (ratio {g['selection_ratio']:.2f})",
                           yaxis=dict(tickformat=".0%", range=[0, .3])), width="stretch")
     st.caption("Groups under 50 customers are hidden. Batches of about 5,000 are noisy for small groups; the pooled "

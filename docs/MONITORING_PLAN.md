@@ -29,7 +29,7 @@ Replayed Cell2Cell customers, not live traffic.
 | Batch | Customers | Score PSI | Flagged | AUC | Credit rating selection ratio |
 |---|---|---|---|---|---|
 | H1 | 5,000 | 0.005 | 20.7% | no labels | 0.71 |
-| H2 | 5,000 | 0.008 | 19.3% | no labels | 0.59 |
+| H2 | 5,000 | 0.007 | 19.3% | no labels | 0.59 |
 | H3 | 5,000 | 0.002 | 19.9% | no labels | 0.64 |
 | H4 | 5,000 | 0.002 | 20.8% | no labels | 0.57 |
 | T1 | 5,105 | 0.002 | 20.2% | 0.667 | 0.57 |

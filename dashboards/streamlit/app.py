@@ -477,7 +477,8 @@ def page_fairness():
     for col, (a, n) in zip(cols, ATTR_NAMES.items(), strict=True):
         dp, rc = fair[a]["demographic_parity_ratio"], fair[a]["recall_ratio"]
         ok = dp >= 0.8 and rc >= 0.8
-        card(col, n, f"{dp:.2f} / {rc:.2f}", "selection / recall ratio, gate 0.80", ok)
+        shown = [f"{v:.3f}" if .795 <= v < .8 else f"{v:.2f}" for v in (dp, rc)]  # 0.798 must not read as 0.80
+        card(col, n, " / ".join(shown), "selection / recall ratio, gate 0.80", ok)
     gkey = "champion" if opt == "champion" else "credit_group_thresholds"
     a = st.selectbox("Look inside a group", list(ATTR_NAMES), format_func=ATTR_NAMES.get, index=3)
     g = pd.DataFrame(F["groups"][gkey][a])
